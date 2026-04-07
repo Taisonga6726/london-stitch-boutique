@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from '@/contexts/LanguageContext';
 import { useCart } from '@/contexts/CartContext';
 import { saveOrder, Order } from '@/lib/products';
+import { formatPriceMulti } from '@/lib/utils';
 import { Minus, Plus, Trash2 } from 'lucide-react';
 
 const Cart = () => {
@@ -80,9 +81,12 @@ const Cart = () => {
         ))}
       </div>
 
-      <div className="flex justify-between items-center py-4 border-t border-border mb-6">
-        <span className="font-display text-lg">{t('cart.total')}</span>
-        <span className="font-display text-xl font-semibold">£{total}</span>
+      <div className="py-4 border-t border-border mb-2">
+        <div className="flex justify-between items-center">
+          <span className="font-display text-lg">{t('cart.total')}</span>
+          <span className="font-display text-xl font-semibold">£{total}</span>
+        </div>
+        <p className="text-sm text-muted-foreground text-right mt-1">{formatPriceMulti(total)}</p>
       </div>
 
       {!showForm ? (

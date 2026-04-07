@@ -11,7 +11,8 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Brand */}
           <div>
-            <h3 className="text-gold-3d font-display text-xl font-bold mb-3">Larisa A.</h3>
+            <h3 className="text-gold-3d font-display text-2xl font-bold tracking-[0.15em] mb-1">LKB</h3>
+            <p className="text-[10px] font-body tracking-[0.2em] uppercase text-muted-foreground mb-3">Larisa Knit Boutique</p>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
               {t('hero.subtitle')}
             </p>
@@ -33,7 +34,7 @@ const Footer = () => {
           {/* Contact */}
           <div>
             <h4 className="font-display text-sm font-semibold mb-3">{t('footer.contact')}</h4>
-            <p className="text-sm text-muted-foreground">hello@larisa-a.com</p>
+            <p className="text-sm text-muted-foreground">hello@lkb-boutique.com</p>
             <div className="mt-3">
               <a
                 href="https://instagram.com"

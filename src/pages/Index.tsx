@@ -12,11 +12,14 @@ const Index = () => {
     <div>
       {/* Hero */}
       <section className="relative min-h-[70vh] flex items-center justify-center text-center px-4">
-        <div className="absolute inset-0 bg-gradient-to-b from-lavender/10 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-lavender/10 via-transparent to-gold/5" />
         <div className="relative z-10 max-w-2xl">
-          <h1 className="text-gold-3d font-display text-5xl md:text-7xl font-bold mb-4 tracking-tight">
-            Larisa A.
+          <h1 className="text-gold-3d font-display text-6xl md:text-8xl font-bold mb-2 tracking-[0.15em]">
+            LKB
           </h1>
+          <p className="text-xs md:text-sm font-body tracking-[0.25em] uppercase text-muted-foreground mb-6">
+            Larisa Knit Boutique
+          </p>
           <p className="text-lg md:text-xl text-muted-foreground font-body tracking-wide mb-8">
             {t('hero.subtitle')}
           </p>

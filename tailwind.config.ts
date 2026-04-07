@@ -28,6 +28,7 @@ export default {
         rose: "hsl(var(--rose))",
         lavender: "hsl(var(--lavender))",
         cream: "hsl(var(--cream))",
+        fuchsia: "hsl(var(--fuchsia))",
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
