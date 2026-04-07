@@ -1,0 +1,90 @@
+import { useParams, Link } from 'react-router-dom';
+import { useTranslation } from '@/contexts/LanguageContext';
+import { useCart } from '@/contexts/CartContext';
+import { getProducts } from '@/lib/products';
+import ProductCard from '@/components/ProductCard';
+import { ShoppingBag } from 'lucide-react';
+import { toast } from 'sonner';
+
+const ProductDetail = () => {
+  const { id } = useParams();
+  const { lang, t } = useTranslation();
+  const { addItem } = useCart();
+  const products = getProducts();
+  const product = products.find(p => p.id === id);
+
+  if (!product) {
+    return (
+      <div className="container mx-auto px-4 py-20 text-center">
+        <p className="text-muted-foreground">Product not found</p>
+        <Link to="/shop" className="text-accent hover:underline mt-4 inline-block">{t('cart.continueShopping')}</Link>
+      </div>
+    );
+  }
+
+  const related = products.filter(p => p.id !== product.id && p.category === product.category).slice(0, 3);
+
+  const handleAdd = () => {
+    addItem(product);
+    toast.success(lang === 'ru' ? 'Добавлено в корзину' : 'Added to bag');
+  };
+
+  return (
+    <div className="container mx-auto px-4 py-12">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+        {/* Image */}
+        <div className="aspect-[3/4] overflow-hidden rounded-lg bg-muted">
+          <img src={product.image} alt={product.name[lang]} className="w-full h-full object-cover" />
+        </div>
+
+        {/* Info */}
+        <div className="flex flex-col justify-center">
+          <p className="text-xs text-muted-foreground tracking-widest uppercase mb-2">
+            {t('product.category')}: {t(`catalog.${product.category}` as any)}
+          </p>
+          <h1 className="font-display text-3xl font-semibold mb-2">{product.name[lang]}</h1>
+          <p className="text-2xl text-accent font-display mb-6">£{product.price}</p>
+
+          <div className="yarn-border mb-6" />
+
+          <div className="space-y-4 mb-8">
+            <div>
+              <h3 className="text-xs tracking-widest uppercase text-muted-foreground mb-1">{t('product.description')}</h3>
+              <p className="text-sm leading-relaxed">{product.description[lang]}</p>
+            </div>
+            <div>
+              <h3 className="text-xs tracking-widest uppercase text-muted-foreground mb-1">{t('product.materials')}</h3>
+              <p className="text-sm">{product.materials[lang]}</p>
+            </div>
+            <div>
+              <h3 className="text-xs tracking-widest uppercase text-muted-foreground mb-1">{t('product.dimensions')}</h3>
+              <p className="text-sm">{product.dimensions[lang]}</p>
+            </div>
+          </div>
+
+          <button
+            onClick={handleAdd}
+            className="flex items-center justify-center gap-2 bg-accent text-accent-foreground px-8 py-3 rounded-sm text-sm tracking-widest uppercase hover:opacity-90 transition-opacity w-full md:w-auto"
+          >
+            <ShoppingBag size={16} />
+            {t('product.addToCart')}
+          </button>
+        </div>
+      </div>
+
+      {/* Related */}
+      {related.length > 0 && (
+        <section className="mt-20">
+          <h2 className="font-display text-xl font-semibold mb-8 text-center">{t('product.youMayLike')}</h2>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
+            {related.map(p => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+};
+
+export default ProductDetail;
