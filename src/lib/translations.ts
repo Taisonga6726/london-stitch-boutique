@@ -14,20 +14,24 @@ export const translations = {
 
     // About section
     'about.title': 'About the Brand',
-    'about.text': 'Larisa A. creates unique handcrafted knitted bags in London, combining traditional craftsmanship with contemporary design. Each piece is a work of art, made with care and attention to the finest details.',
+    'about.text': 'LKB — Larisa Knit Boutique creates unique handcrafted knitted bags in London, combining traditional craftsmanship with contemporary design. Each piece is a work of art, made with care and attention to the finest details.',
+    'about.story1': 'LKB — Larisa Knit Boutique was born from a lifelong passion for textile art. Larisa, originally from Russia and now based in London, has been knitting since childhood. What began as a hobby grew into a true calling — creating unique handbags that blend old-world craft with modern London style.',
+    'about.story2': 'Every LKB bag is made entirely by hand using premium European yarns — Italian cotton, merino wool, cashmere blends, and silk. Larisa personally selects each skein, choosing colours and textures inspired by London\'s architecture, parks, and ever-changing skies. The process of creating a single bag takes from several days to two weeks.',
+    'about.story3': 'LKB is not just accessories — it\'s a philosophy of slow fashion. Each bag is a one-of-a-kind piece that carries the warmth of the maker\'s hands and a story of its own. Larisa believes that true luxury lies in individuality, craftsmanship, and the connection between the artisan and the person who carries her work.',
+    'about.signature': '— Larisa, founder of LKB · London',
 
     // Featured
     'featured.title': 'Featured Collection',
     'featured.viewAll': 'View All',
 
     // Why us
-    'why.title': 'Why Choose Us',
+    'why.title': 'Why Choose LKB',
     'why.handmade': 'Handmade',
-    'why.handmadeDesc': 'Every bag is crafted by hand with premium yarn, ensuring uniqueness and quality.',
+    'why.handmadeDesc': 'Every bag is crafted by hand with premium European yarn, ensuring uniqueness and quality.',
     'why.london': 'London Style',
-    'why.londonDesc': 'Inspired by the elegance and sophistication of London fashion.',
+    'why.londonDesc': 'Inspired by the elegance and sophistication of London — its architecture, gardens, and fashion.',
     'why.unique': 'One of a Kind',
-    'why.uniqueDesc': 'No two bags are exactly alike — each piece carries a personal touch.',
+    'why.uniqueDesc': 'No two bags are exactly alike — each piece carries Larisa\'s personal touch and creative vision.',
 
     // Product
     'product.addToCart': 'Add to Bag',
@@ -63,24 +67,24 @@ export const translations = {
     'catalog.mini': 'Mini',
 
     // Delivery
-    'delivery.title': 'Delivery',
+    'delivery.title': 'Delivery & Shipping',
     'delivery.london': 'London Delivery',
-    'delivery.londonText': 'Free delivery within Central London for orders over £150. Standard delivery across London: £10, 2-3 business days.',
+    'delivery.londonText': 'Free delivery within Central London for orders over £150 (≈€175 / $190 / ₽17,700). Standard delivery across London: £10, 2–3 business days.',
     'delivery.uk': 'UK Delivery',
-    'delivery.ukText': 'Royal Mail tracked delivery across the UK: £15, 3-5 business days. Free for orders over £200.',
-    'delivery.international': 'International',
-    'delivery.internationalText': 'Please contact us for international shipping options and rates.',
+    'delivery.ukText': 'Royal Mail tracked delivery across the UK: £15, 3–5 business days. Free for orders over £200 (≈€234 / $254 / ₽23,600).',
+    'delivery.international': 'International Shipping',
+    'delivery.internationalText': 'We ship worldwide. Please contact us for international shipping options and rates. Address: London, UK (full address upon request).',
 
     // Privacy
     'privacy.title': 'Privacy Policy',
-    'privacy.text': 'Larisa A. respects your privacy and is committed to protecting your personal data. We collect only the information necessary to process your orders: name, email, phone number, and delivery address. Your data is never shared with third parties for marketing purposes. We use industry-standard security measures to protect your information. You may request deletion of your data at any time by contacting us.',
+    'privacy.text': 'LKB — Larisa Knit Boutique respects your privacy and is committed to protecting your personal data. We collect only the information necessary to process your orders: name, email, phone number, and delivery address. Your data is never shared with third parties for marketing purposes. We use industry-standard security measures to protect your information. You may request deletion of your data at any time by contacting us.',
 
     // Terms
     'terms.title': 'Terms & Conditions',
-    'terms.text': 'By placing an order with Larisa A., you agree to these terms. All products are handmade and may have slight variations in color and texture, which is part of their unique charm. Orders are confirmed via email or phone. Payment is arranged upon order confirmation. Returns are accepted within 14 days if the product is unused and in its original condition. Custom orders are non-refundable. Delivery times are estimates and may vary.',
+    'terms.text': 'By placing an order with LKB — Larisa Knit Boutique, you agree to these terms. All products are handmade and may have slight variations in color and texture, which is part of their unique charm. Orders are confirmed via email or phone. Payment is arranged upon order confirmation. Returns are accepted within 14 days if the product is unused and in its original condition. Custom orders are non-refundable. Delivery times are estimates and may vary.',
 
     // Footer
-    'footer.rights': '© 2024 Larisa A. All rights reserved.',
+    'footer.rights': '© 2024 LKB — Larisa Knit Boutique. All rights reserved.',
     'footer.followUs': 'Follow Us',
     'footer.contact': 'Contact',
 
@@ -120,25 +124,29 @@ export const translations = {
     'nav.terms': 'Публичная оферта',
 
     // Hero
-    'hero.subtitle': 'Вязаные сумки ручной работы · Лондон',
+    'hero.subtitle': 'Авторские вязаные сумки ручной работы · Лондон',
     'hero.cta': 'Смотреть коллекцию',
 
     // About section
     'about.title': 'О бренде',
-    'about.text': 'Larisa A. создаёт уникальные вязаные сумки ручной работы в Лондоне, сочетая традиционное мастерство с современным дизайном. Каждое изделие — произведение искусства, созданное с заботой и вниманием к мельчайшим деталям.',
+    'about.text': 'LKB — Larisa Knit Boutique создаёт уникальные вязаные сумки ручной работы в Лондоне, сочетая традиционное мастерство с современным дизайном. Каждое изделие — произведение искусства, созданное с заботой и вниманием к мельчайшим деталям.',
+    'about.story1': 'LKB — Larisa Knit Boutique родился из любви к текстильному искусству длиною в жизнь. Лариса, родом из России, а сейчас живущая в Лондоне, вяжет с самого детства. То, что начиналось как хобби, переросло в настоящее призвание — создание уникальных сумок, сочетающих традиции ремесла и современный лондонский стиль.',
+    'about.story2': 'Каждая сумка LKB полностью создаётся вручную из премиальной европейской пряжи — итальянского хлопка, шерсти мериноса, кашемировых и шёлковых смесей. Лариса лично выбирает каждый моток, подбирая цвета и текстуры, вдохновлённые архитектурой Лондона, его парками и переменчивым небом. Процесс создания одной сумки занимает от нескольких дней до двух недель.',
+    'about.story3': 'LKB — это не просто аксессуары, это философия осознанной моды. Каждая сумка — единственная в своём роде вещь, хранящая тепло рук мастера и свою собственную историю. Лариса верит, что настоящая роскошь — в индивидуальности, мастерстве и связи между создателем и тем, кто носит её работу.',
+    'about.signature': '— Лариса, основательница LKB · Лондон',
 
     // Featured
     'featured.title': 'Избранная коллекция',
     'featured.viewAll': 'Смотреть все',
 
     // Why us
-    'why.title': 'Почему выбирают нас',
+    'why.title': 'Почему выбирают LKB',
     'why.handmade': 'Ручная работа',
-    'why.handmadeDesc': 'Каждая сумка создаётся вручную из премиальной пряжи, что гарантирует уникальность и качество.',
+    'why.handmadeDesc': 'Каждая сумка создаётся вручную из премиальной европейской пряжи, что гарантирует уникальность и качество.',
     'why.london': 'Лондонский стиль',
-    'why.londonDesc': 'Вдохновлено элегантностью и утончённостью лондонской моды.',
+    'why.londonDesc': 'Вдохновлено элегантностью Лондона — его архитектурой, садами и модой.',
     'why.unique': 'Единственная в своём роде',
-    'why.uniqueDesc': 'Нет двух одинаковых сумок — каждая несёт индивидуальный почерк мастера.',
+    'why.uniqueDesc': 'Нет двух одинаковых сумок — каждая несёт индивидуальный почерк и творческое видение Ларисы.',
 
     // Product
     'product.addToCart': 'В корзину',
@@ -176,22 +184,22 @@ export const translations = {
     // Delivery
     'delivery.title': 'Доставка',
     'delivery.london': 'Доставка по Лондону',
-    'delivery.londonText': 'Бесплатная доставка по центральному Лондону при заказе от £150. Стандартная доставка по Лондону: £10, 2-3 рабочих дня.',
+    'delivery.londonText': 'Бесплатная доставка по центральному Лондону при заказе от £150 (≈€175 / $190 / ₽17 700). Стандартная доставка по Лондону: £10, 2–3 рабочих дня.',
     'delivery.uk': 'Доставка по Великобритании',
-    'delivery.ukText': 'Отслеживаемая доставка Royal Mail по всей Великобритании: £15, 3-5 рабочих дней. Бесплатно при заказе от £200.',
+    'delivery.ukText': 'Отслеживаемая доставка Royal Mail по всей Великобритании: £15, 3–5 рабочих дней. Бесплатно при заказе от £200 (≈€234 / $254 / ₽23 600).',
     'delivery.international': 'Международная доставка',
-    'delivery.internationalText': 'Свяжитесь с нами для уточнения вариантов и стоимости международной доставки.',
+    'delivery.internationalText': 'Мы отправляем по всему миру. Свяжитесь с нами для уточнения вариантов и стоимости. Адрес: Лондон, Великобритания (полный адрес по запросу).',
 
     // Privacy
     'privacy.title': 'Политика конфиденциальности',
-    'privacy.text': 'Larisa A. уважает вашу конфиденциальность и стремится защитить ваши персональные данные. Мы собираем только информацию, необходимую для обработки заказов: имя, email, телефон и адрес доставки. Ваши данные никогда не передаются третьим лицам в маркетинговых целях. Мы используем стандартные меры безопасности для защиты вашей информации. Вы можете запросить удаление ваших данных в любое время, связавшись с нами.',
+    'privacy.text': 'LKB — Larisa Knit Boutique уважает вашу конфиденциальность и стремится защитить ваши персональные данные. Мы собираем только информацию, необходимую для обработки заказов: имя, email, телефон и адрес доставки. Ваши данные никогда не передаются третьим лицам в маркетинговых целях. Мы используем стандартные меры безопасности для защиты вашей информации. Вы можете запросить удаление ваших данных в любое время, связавшись с нами.',
 
     // Terms
     'terms.title': 'Публичная оферта',
-    'terms.text': 'Оформляя заказ в Larisa A., вы соглашаетесь с данными условиями. Все изделия выполнены вручную и могут иметь незначительные отличия в цвете и текстуре, что является частью их уникальности. Заказы подтверждаются по email или телефону. Оплата согласовывается при подтверждении заказа. Возврат принимается в течение 14 дней, если изделие не использовалось и находится в первоначальном состоянии. Индивидуальные заказы возврату не подлежат. Сроки доставки являются ориентировочными.',
+    'terms.text': 'Оформляя заказ в LKB — Larisa Knit Boutique, вы соглашаетесь с данными условиями. Все изделия выполнены вручную и могут иметь незначительные отличия в цвете и текстуре, что является частью их уникальности. Заказы подтверждаются по email или телефону. Оплата согласовывается при подтверждении заказа. Возврат принимается в течение 14 дней, если изделие не использовалось и находится в первоначальном состоянии. Индивидуальные заказы возврату не подлежат. Сроки доставки являются ориентировочными.',
 
     // Footer
-    'footer.rights': '© 2024 Larisa A. Все права защищены.',
+    'footer.rights': '© 2024 LKB — Larisa Knit Boutique. Все права защищены.',
     'footer.followUs': 'Подписывайтесь',
     'footer.contact': 'Контакты',
 
