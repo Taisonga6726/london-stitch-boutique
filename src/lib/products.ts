@@ -3,6 +3,7 @@ export interface Product {
   name: { en: string; ru: string };
   price: number;
   image: string;
+  video?: string;
   category: 'tote' | 'clutch' | 'crossbody' | 'mini';
   materials: { en: string; ru: string };
   dimensions: { en: string; ru: string };

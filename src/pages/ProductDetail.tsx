@@ -1,9 +1,10 @@
+import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useTranslation } from '@/contexts/LanguageContext';
 import { useCart } from '@/contexts/CartContext';
 import { getProducts } from '@/lib/products';
 import ProductCard from '@/components/ProductCard';
-import { ShoppingBag } from 'lucide-react';
+import { ShoppingBag, Play } from 'lucide-react';
 import { toast } from 'sonner';
 import { formatPriceMulti } from '@/lib/utils';
 
@@ -13,6 +14,7 @@ const ProductDetail = () => {
   const { addItem } = useCart();
   const products = getProducts();
   const product = products.find(p => p.id === id);
+  const [showVideo, setShowVideo] = useState(false);
 
   if (!product) {
     return (
@@ -33,9 +35,32 @@ const ProductDetail = () => {
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl mx-auto">
-        {/* Image */}
-        <div className="aspect-[3/4] overflow-hidden rounded-lg bg-muted">
-          <img src={product.image} alt={product.name[lang]} className="w-full h-full object-cover" />
+        {/* Image / Video */}
+        <div className="space-y-3">
+          <div className="aspect-[3/4] overflow-hidden rounded-lg bg-muted relative">
+            {showVideo && product.video ? (
+              <video src={product.video} controls autoPlay className="w-full h-full object-contain bg-black" />
+            ) : (
+              <>
+                <img src={product.image} alt={product.name[lang]} className="w-full h-full object-cover" />
+                {product.video && (
+                  <button
+                    onClick={() => setShowVideo(true)}
+                    className="absolute inset-0 flex items-center justify-center bg-foreground/20 hover:bg-foreground/30 transition-colors"
+                  >
+                    <div className="bg-background/90 rounded-full p-4">
+                      <Play size={28} className="text-accent" fill="currentColor" />
+                    </div>
+                  </button>
+                )}
+              </>
+            )}
+          </div>
+          {showVideo && product.video && (
+            <button onClick={() => setShowVideo(false)} className="text-xs text-accent hover:underline">
+              {lang === 'ru' ? '← Показать фото' : '← Show photo'}
+            </button>
+          )}
         </div>
 
         {/* Info */}
