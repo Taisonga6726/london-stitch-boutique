@@ -74,6 +74,9 @@ const Index = () => {
             </div>
           ))}
         </div>
+        <div className="mt-12 max-w-2xl mx-auto rounded-lg overflow-hidden shadow-lg">
+          <img src={stAlbansImg} alt="St Albans, England" loading="lazy" width={800} height={536} className="w-full h-auto" />
+        </div>
       </section>
     </div>
   );
