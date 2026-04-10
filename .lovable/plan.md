@@ -1,40 +1,29 @@
 
-Цель: помочь опубликовать сайт и понять, почему сейчас появляется ошибка “You don't have the permissions to perform this action”.
 
-Что я уже проверил:
-- Проект сейчас не опубликован.
-- Видимость настроена корректно: после публикации сайт будет публичным (`Anyone with the link`).
-- Бейдж Lovable сейчас не скрыт — это не мешает публикации.
+# Plan: Fix StarBorder glow animation
 
-Вывод:
-- Проблема не в коде сайта и не в настройках публичности.
-- Ошибка публикации почти наверняка связана с правами в рабочем пространстве или с лимитом/балансом аккаунта, а не с самим проектом.
+## Problem
+The StarBorder glow effect is invisible because:
+1. The radial gradient is too small (`transparent 10%` — almost no visible glow)
+2. The container padding (`thickness: 1px`) leaves no room for the glow to show
+3. The inner background fully covers the animated gradient layers
 
-План действий:
-1. Проверить баланс кредитов:
-   - Откройте `Settings → Plans & Credits`.
-   - Если кредитов почти нет, пополните баланс или дождитесь ежедневного пополнения.
-2. Проверить роль в workspace:
-   - Убедитесь, что у вас есть права `Owner` или `Admin`.
-   - Если проект в чужом workspace, попросите владельца дать права на публикацию.
-3. Повторить публикацию:
-   - Desktop: кнопка `Publish` справа вверху.
-   - Mobile: `...` → `Publish`.
-4. Если публикация пройдет:
-   - Сайт появится на lovable.app-домене.
-   - Если потом захотите, можно подключить свой домен в `Settings → Domains`.
-5. Если ошибка останется после пополнения кредитов и проверки роли:
-   - Это уже не проблема проекта, а ограничение аккаунта/workspace.
-   - Тогда нужно обратиться к владельцу workspace или в поддержку с текстом ошибки и скриншотом.
+## Changes
 
-Что я смогу сделать после вашего подтверждения в build mode:
-- еще раз проверить настройки публикации;
-- при необходимости выставить публичную видимость;
-- проверить/настроить скрытие бейджа;
-- помочь пройти публикацию шаг за шагом.
+### 1. Fix `StarBorder.css`
+- Increase gradient layer height from `50%` to `100%` for more coverage
+- Remove the negative offsets (`bottom: -12px`, `top: -12px`) that push gradients out of view
+- Keep `.star-border-inner` background as `hsl(var(--background))` (site theme)
+- Add small margin inside inner content so the glow peeks through around the border
 
-Технические детали:
-- Текущий статус публикации: `not published`
-- Эффективная видимость: `public`
-- Ошибка на скриншоте не указывает на проблему с frontend/backend, DNS или роутингом
-- Значит исправлять код или деплой-конфиг не требуется — нужен доступ/баланс для публикации
+### 2. Fix `StarBorder.tsx`
+- Change radial gradient from `transparent 10%` to `transparent 70%` so the glow blob is much larger and visible
+- Increase default `thickness` from `1` to `2` so there's padding for the glow to show
+- Change default color to `#d0a8d7` (matching button bg — lavender)
+
+### 3. Update `Index.tsx` button
+- Change StarBorder `color` prop to `#d0a8d7` to match the button's lavender background
+- Keep the `bg-[#d0a8d7]` on the inner span as-is
+
+No changes to Cart.tsx or Admin.tsx buttons beyond what the color default handles.
+
