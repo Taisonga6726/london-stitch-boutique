@@ -20,9 +20,16 @@ const ProductCard = ({ product }: Props) => {
         <img
           src={getProductImage(product)}
           alt={product.name[lang]}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 ${product.inStock === false ? 'opacity-50' : ''}`}
           loading="lazy"
         />
+        {product.inStock === false && (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <span className="bg-foreground/70 text-background text-xs font-semibold px-3 py-1 rounded-full backdrop-blur-sm">
+              {lang === 'ru' ? 'Нет в наличии' : 'Out of Stock'}
+            </span>
+          </div>
+        )}
         {product.video && (
           <div className="absolute bottom-2 right-2 bg-foreground/70 text-background rounded-full p-1.5 backdrop-blur-sm">
             <Play size={14} fill="currentColor" />
