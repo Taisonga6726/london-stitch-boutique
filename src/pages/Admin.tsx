@@ -596,6 +596,117 @@ const Admin = () => {
         </div>
       )}
 
+      {/* ─── CHATS TAB ─── */}
+      {tab === 'chats' && (
+        <div className="space-y-4">
+          <div className="flex gap-2 flex-wrap mb-4">
+            {([
+              { value: 'all' as const, label: t('admin.chatAll' as any) },
+              { value: 'active' as const, label: t('admin.chatActive' as any) },
+              { value: 'tickets' as const, label: t('admin.chatWithTickets' as any) },
+            ]).map(f => (
+              <button
+                key={f.value}
+                onClick={() => setChatFilter(f.value)}
+                className={`text-xs tracking-widest uppercase px-3 py-1.5 rounded-full transition-colors ${
+                  chatFilter === f.value
+                    ? 'bg-accent text-accent-foreground'
+                    : 'bg-muted text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                {f.label} ({f.value === 'all' ? chatSessions.length : f.value === 'active' ? chatSessions.filter(s => s.status === 'active').length : chatSessions.filter(s => s.has_ticket).length})
+              </button>
+            ))}
+          </div>
+
+          {filteredChatSessions.length === 0 && (
+            <p className="text-muted-foreground text-sm py-8 text-center">{t('admin.chatNoSessions' as any)}</p>
+          )}
+
+          <div className="grid gap-3">
+            {filteredChatSessions.map(session => (
+              <div key={session.id} className="bg-card rounded-xl border border-border/50 overflow-hidden">
+                <div className="flex items-center justify-between p-4">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <p className="text-sm font-medium">{session.name}</p>
+                      <span className={`text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full ${
+                        session.status === 'active' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300' : 'bg-muted text-muted-foreground'
+                      }`}>
+                        {session.status === 'active' ? t('admin.chatActive' as any) : t('admin.chatClosed' as any)}
+                      </span>
+                      {session.has_ticket && (
+                        <span className="text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300">
+                          <Ticket size={10} className="inline mr-0.5" />
+                          {t('admin.chatTicket' as any)}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-muted-foreground">{session.phone} · {new Date(session.created_at).toLocaleDateString()} {new Date(session.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
+                  </div>
+                  <div className="flex gap-2">
+                    <button
+                      onClick={() => selectedChatId === session.id ? setSelectedChatId(null) : loadChatMessages(session.id)}
+                      className="text-xs bg-muted px-3 py-1.5 rounded-md hover:bg-muted/80"
+                    >
+                      {selectedChatId === session.id ? (lang === 'ru' ? 'Скрыть' : 'Hide') : (lang === 'ru' ? 'Переписка' : 'Messages')}
+                    </button>
+                    {session.status === 'active' && (
+                      <button
+                        onClick={() => handleCloseChat(session.id)}
+                        className="text-xs text-muted-foreground hover:text-foreground px-2"
+                      >
+                        {t('admin.chatCloseSession' as any)}
+                      </button>
+                    )}
+                  </div>
+                </div>
+                {selectedChatId === session.id && (
+                  <div className="border-t border-border/50 p-4 max-h-80 overflow-y-auto space-y-2 bg-background/50">
+                    {chatMessages.length === 0 && (
+                      <p className="text-xs text-muted-foreground text-center py-4">{lang === 'ru' ? 'Нет сообщений' : 'No messages'}</p>
+                    )}
+                    {chatMessages.map(msg => (
+                      <div key={msg.id} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                        <div className={`max-w-[80%] px-3 py-1.5 rounded-lg text-xs leading-relaxed ${
+                          msg.role === 'user' ? 'bg-accent/20 text-foreground' : 'bg-muted text-foreground'
+                        }`}>
+                          <span className="text-[10px] text-muted-foreground block mb-0.5">{msg.role === 'user' ? session.name : 'AI'}</span>
+                          {msg.content}
+                        </div>
+                      </div>
+                    ))}
+                    {chatTickets.filter(tk => tk.session_id === session.id).map(ticket => (
+                      <div key={ticket.id} className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg p-3 text-xs space-y-1">
+                        <div className="flex items-center justify-between">
+                          <span className="font-semibold text-amber-800 dark:text-amber-300">
+                            <Ticket size={12} className="inline mr-1" />
+                            {t('admin.chatTicket' as any)}: {ticket.reason || '—'}
+                          </span>
+                          <span className={`text-[10px] px-2 py-0.5 rounded-full ${
+                            ticket.status === 'open' ? 'bg-amber-200 text-amber-900' : 'bg-emerald-200 text-emerald-900'
+                          }`}>
+                            {ticket.status}
+                          </span>
+                        </div>
+                        {ticket.status === 'open' && (
+                          <button
+                            onClick={() => handleResolveTicket(ticket.id)}
+                            className="text-[10px] text-accent hover:underline"
+                          >
+                            {t('admin.chatResolveTicket' as any)}
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Product edit modal */}
       <Dialog open={modalOpen} onOpenChange={(open) => { if (!open) { setModalOpen(false); setEditingProduct(null); } }}>
         <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
