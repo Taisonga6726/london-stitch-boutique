@@ -49,6 +49,7 @@ function statusColor(status: Order['status']) {
     case 'new': return 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300';
     case 'progress': return 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-300';
     case 'done': return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300';
+    case 'cancelled': return 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300';
   }
 }
 
@@ -88,7 +89,7 @@ const Admin = () => {
   const [modalOpen, setModalOpen] = useState(false);
 
   // Orders state
-  const [orderFilter, setOrderFilter] = useState<'all' | 'new' | 'progress' | 'done'>('all');
+  const [orderFilter, setOrderFilter] = useState<'all' | 'new' | 'progress' | 'done' | 'cancelled'>('all');
   const [confirmDeleteOrder, setConfirmDeleteOrder] = useState<string | null>(null);
 
   // Products state
@@ -107,6 +108,7 @@ const Admin = () => {
     new: orders.filter(o => o.status === 'new').length,
     progress: orders.filter(o => o.status === 'progress').length,
     done: orders.filter(o => o.status === 'done').length,
+    cancelled: orders.filter(o => o.status === 'cancelled').length,
   }), [orders]);
 
   const filteredProducts = useMemo(() => {
@@ -251,6 +253,7 @@ const Admin = () => {
     { value: 'new', labelKey: 'admin.status.new' },
     { value: 'progress', labelKey: 'admin.status.progress' },
     { value: 'done', labelKey: 'admin.status.done' },
+    { value: 'cancelled', labelKey: 'admin.status.cancelled' },
   ];
 
   const categoryFilterButtons: { value: CategoryFilter; label: string }[] = [
@@ -329,7 +332,7 @@ const Admin = () => {
           <div className="bg-card rounded-xl p-5 border border-border/50">
             <p className="text-xs text-muted-foreground tracking-widest uppercase mb-3">{t('admin.orders')}</p>
             <div className="flex gap-4 flex-wrap">
-              {(['new', 'progress', 'done'] as const).map(s => (
+              {(['new', 'progress', 'done', 'cancelled'] as const).map(s => (
                 <button
                   key={s}
                   onClick={() => { setTab('orders'); setOrderFilter(s); }}
@@ -416,6 +419,7 @@ const Admin = () => {
                     <option value="new">{t('admin.status.new')}</option>
                     <option value="progress">{t('admin.status.progress')}</option>
                     <option value="done">{t('admin.status.done')}</option>
+                    <option value="cancelled">{t('admin.status.cancelled')}</option>
                   </select>
                   <button
                     onClick={() => setConfirmDeleteOrder(order.id)}

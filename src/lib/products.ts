@@ -42,7 +42,7 @@ export interface Order {
   phone: string;
   address: string;
   comment: string;
-  status: 'new' | 'progress' | 'done';
+  status: 'new' | 'progress' | 'done' | 'cancelled';
   date: string;
 }
 
