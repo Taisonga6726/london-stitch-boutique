@@ -24,7 +24,7 @@ const Index = () => {
 
       {/* Brand Name */}
       <section className="text-center py-12 px-4">
-        <img src={logo} alt="Lora's Craft" className="h-40 md:h-56 w-auto mx-auto mb-4" />
+        <img src={logo} alt="Lora's Craft" className="h-40 md:h-56 w-auto mx-auto mb-4 logo-glow" />
         <p className="text-lg md:text-xl text-muted-foreground font-body tracking-wide mb-6">
           {t('hero.subtitle')}
         </p>
