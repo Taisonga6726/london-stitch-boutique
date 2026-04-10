@@ -25,7 +25,7 @@ const Index = () => {
       {/* Brand Name */}
       <section className="text-center py-12 px-4">
         <img src={logo} alt="Larisa Ward" className="h-40 md:h-56 w-auto mx-auto mb-4 logo-glow" />
-        <p className="text-lg text-muted-foreground tracking-wide mb-6 font-sans font-bold md:text-lg">
+        <p className="text-lg tracking-wide mb-6 font-sans font-bold text-[#89069d] md:text-3xl">
           {t('hero.subtitle')}
         </p>
         <div className="yarn-border max-w-xs mx-auto mb-8" />
@@ -40,7 +40,7 @@ const Index = () => {
       {/* About */}
       <section className="container mx-auto px-4 py-20 max-w-2xl text-center">
         <h2 className="font-display text-2xl md:text-3xl font-semibold mb-3">{t('about.title')}</h2>
-        <p className="text-xl text-center mb-6 bg-card md:text-3xl font-sans font-extrabold text-[#89069d]">Lora's Craft — Мастерство Лоры.</p>
+        <p className="text-xl text-center mb-6 bg-card md:text-3xl font-sans text-[#89069d] font-bold">Lora's Craft — Мастерство Лоры.</p>
         <p className="text-muted-foreground leading-relaxed whitespace-pre-wrap">{t('about.text')}</p>
       </section>
 
