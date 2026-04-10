@@ -5,7 +5,7 @@ import { formatMainPrice } from '@/lib/utils';
 import { Trash2, Edit, Plus, LogOut, X, Film, Search, ChevronUp, ChevronDown, AlertTriangle, Package, ShoppingCart, BarChart3, CircleDot, MessageSquare, Ticket } from 'lucide-react';
 import { toast } from 'sonner';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { supabase } from '@/integrations/supabase/client';
+
 import StarBorder from '@/components/StarBorder';
 
 const ADMIN_PASS = 'larisa2024';
