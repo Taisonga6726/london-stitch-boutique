@@ -23,8 +23,7 @@ const Header = () => {
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex flex-col items-center leading-none">
-          <span className="text-gold-3d font-display text-3xl font-bold tracking-[0.15em]">LKB</span>
-          <span className="text-[9px] font-body tracking-[0.2em] uppercase text-muted-foreground mt-0.5">Larisa Knit Boutique</span>
+          <span className="text-gold-3d font-display italic text-2xl md:text-3xl font-bold tracking-wide">Lora's Craft</span>
         </Link>
 
         {/* Desktop nav */}
