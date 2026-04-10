@@ -19,7 +19,8 @@ export interface Product {
   image: string;
   images?: string[];
   video?: string;
-  category: 'tote' | 'clutch' | 'crossbody' | 'mini';
+  category: 'tote' | 'clutch' | 'crossbody' | 'mini' | 'accessories';
+  subcategory?: string;
   materials: { en: string; ru: string };
   dimensions: { en: string; ru: string };
   description: { en: string; ru: string };

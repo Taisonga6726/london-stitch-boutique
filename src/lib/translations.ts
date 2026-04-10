@@ -65,7 +65,8 @@ export const translations = {
     'catalog.clutch': 'Clutch',
     'catalog.crossbody': 'Crossbody',
     'catalog.mini': 'Mini',
-
+    'catalog.accessories': 'Accessories',
+    'catalog.allAccessories': 'All Accessories',
     // Delivery
     'delivery.title': 'Delivery & Shipping',
     'delivery.london': 'St Albans Delivery',
@@ -122,6 +123,7 @@ export const translations = {
     'field.materials': 'Materials',
     'field.dimensions': 'Dimensions',
     'field.description': 'Description',
+    'admin.subcategory': 'Subcategory',
   },
   ru: {
     // Nav
@@ -189,7 +191,8 @@ export const translations = {
     'catalog.clutch': 'Клатч',
     'catalog.crossbody': 'Кроссбоди',
     'catalog.mini': 'Мини',
-
+    'catalog.accessories': 'Аксессуары',
+    'catalog.allAccessories': 'Все аксессуары',
     // Delivery
     'delivery.title': 'Доставка',
     'delivery.london': 'Доставка по Сент-Олбансу',
@@ -246,6 +249,7 @@ export const translations = {
     'field.materials': 'Материалы',
     'field.dimensions': 'Размеры',
     'field.description': 'Описание',
+    'admin.subcategory': 'Подкатегория',
   },
 } as const;
 
