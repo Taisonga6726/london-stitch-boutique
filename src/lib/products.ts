@@ -181,9 +181,13 @@ export const defaultProducts: Product[] = [
 ];
 
 export function getProducts(): Product[] {
-  const stored = localStorage.getItem(PRODUCTS_KEY);
-  if (stored) return JSON.parse(stored);
+  const storedVersion = localStorage.getItem(PRODUCTS_VERSION_KEY);
+  if (storedVersion === PRODUCTS_VERSION) {
+    const stored = localStorage.getItem(PRODUCTS_KEY);
+    if (stored) return JSON.parse(stored);
+  }
   localStorage.setItem(PRODUCTS_KEY, JSON.stringify(defaultProducts));
+  localStorage.setItem(PRODUCTS_VERSION_KEY, PRODUCTS_VERSION);
   return defaultProducts;
 }
 
