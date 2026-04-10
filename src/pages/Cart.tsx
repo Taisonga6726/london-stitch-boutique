@@ -91,8 +91,8 @@ const Cart = () => {
       </div>
 
       {!showForm ? (
-        <StarBorder as="button" onClick={() => setShowForm(true)} color="#b892c9" speed="5s" fullWidth>
-          <span className="block w-full py-3 text-sm tracking-widest uppercase text-foreground">
+        <StarBorder as="button" onClick={() => setShowForm(true)} color="#d0a8d7" speed="5s" fullWidth>
+          <span className="block w-full py-3 text-sm tracking-widest uppercase text-foreground bg-[#d0a8d7] font-serif">
             {t('cart.checkout')}
           </span>
         </StarBorder>
@@ -123,8 +123,8 @@ const Cart = () => {
               className="w-full bg-background border border-border rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-ring resize-none"
             />
           </div>
-          <StarBorder as="button" type="submit" color="#b892c9" speed="5s" fullWidth>
-            <span className="block w-full py-3 text-sm tracking-widest uppercase text-foreground">
+          <StarBorder as="button" type="submit" color="#d0a8d7" speed="5s" fullWidth>
+            <span className="block w-full py-3 text-sm tracking-widest uppercase text-foreground bg-[#d0a8d7] font-serif">
               {t('form.submit')}
             </span>
           </StarBorder>

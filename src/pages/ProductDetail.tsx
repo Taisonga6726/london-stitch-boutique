@@ -117,13 +117,12 @@ const ProductDetail = () => {
             </div>
           </div>
 
-          <button
-            onClick={handleAdd}
-            className="flex items-center justify-center gap-2 bg-accent text-accent-foreground px-8 py-3 rounded-sm text-sm tracking-widest uppercase hover:opacity-90 transition-opacity w-full md:w-auto"
-          >
-            <ShoppingBag size={16} />
-            {t('product.addToCart')}
-          </button>
+          <StarBorder as="button" onClick={handleAdd} color="#d0a8d7" speed="5s" fullWidth>
+            <span className="flex items-center justify-center gap-2 w-full px-8 py-3 text-sm tracking-widest uppercase text-foreground bg-[#d0a8d7] font-serif">
+              <ShoppingBag size={16} />
+              {t('product.addToCart')}
+            </span>
+          </StarBorder>
         </div>
       </div>
 
