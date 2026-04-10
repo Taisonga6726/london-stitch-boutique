@@ -108,6 +108,8 @@ const Admin = () => {
   const { lang, t } = useTranslation();
   const [authed, setAuthed] = useState(false);
   const [pass, setPass] = useState('');
+  const [loginError, setLoginError] = useState('');
+  const [loginLoading, setLoginLoading] = useState(false);
   const [tab, setTab] = useState<AdminTab>('dashboard');
   const [products, setProducts] = useState<Product[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
