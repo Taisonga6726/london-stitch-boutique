@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Sun, Moon, ShoppingBag, Menu, X } from 'lucide-react';
-import logo from '@/assets/logo.png';
+import logo from '@/assets/logo-header.png';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useTranslation } from '@/contexts/LanguageContext';
 import { useCart } from '@/contexts/CartContext';
