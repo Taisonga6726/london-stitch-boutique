@@ -28,7 +28,7 @@ const Index = () => {
         
         <Link
           to="/shop"
-          className="inline-block px-8 py-3 rounded-sm font-body text-sm tracking-widest uppercase hover:opacity-90 transition-opacity bg-[#89069d] text-white"
+          className="inline-block px-8 py-3 rounded-sm font-body text-sm tracking-widest uppercase hover:opacity-90 transition-opacity bg-[#c9a3b8] text-white"
         >
           {t('hero.cta')}
         </Link>
