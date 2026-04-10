@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useTranslation } from '@/contexts/LanguageContext';
-import { getProducts, saveProducts, getOrders, updateOrderStatus, deleteOrder, getProductImage, Product, Order } from '@/lib/products';
+import { getProducts, saveProducts, getOrders, updateOrderStatus, deleteOrder, getProductImage, Product, Order, Currency, CURRENCY_SYMBOLS } from '@/lib/products';
+import { formatMainPrice, formatOtherPrices } from '@/lib/utils';
 import { Trash2, Edit, Plus, LogOut, X, Film, Search, ChevronUp, ChevronDown, AlertTriangle, Package, ShoppingCart, BarChart3, CircleDot } from 'lucide-react';
 import { toast } from 'sonner';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -232,6 +233,7 @@ const Admin = () => {
       id: Date.now().toString(),
       name: { en: '', ru: '' },
       price: 0,
+      currency: 'GBP',
       image: '',
       images: [],
       category: 'tote',
@@ -244,7 +246,7 @@ const Admin = () => {
   };
 
   const openEditProduct = (p: Product) => {
-    setEditingProduct({ ...p, images: p.images || [], inStock: p.inStock !== false });
+    setEditingProduct({ ...p, images: p.images || [], inStock: p.inStock !== false, currency: p.currency || 'GBP' });
     setModalOpen(true);
   };
 
