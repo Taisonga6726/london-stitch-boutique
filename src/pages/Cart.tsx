@@ -6,6 +6,7 @@ import { saveOrder, Order } from '@/lib/products';
 import { formatMainPrice } from '@/lib/utils';
 import { CURRENCY_SYMBOLS } from '@/lib/products';
 import { Minus, Plus, Trash2 } from 'lucide-react';
+import StarBorder from '@/components/StarBorder';
 
 const Cart = () => {
   const { lang, t } = useTranslation();
@@ -90,12 +91,11 @@ const Cart = () => {
       </div>
 
       {!showForm ? (
-        <button
-          onClick={() => setShowForm(true)}
-           className="w-full bg-lavender text-foreground py-3 rounded-sm text-sm tracking-widest uppercase hover:opacity-90 transition-opacity"
-        >
-          {t('cart.checkout')}
-        </button>
+        <StarBorder as="button" onClick={() => setShowForm(true)} color="#b892c9" speed="5s" fullWidth>
+          <span className="block w-full py-3 text-sm tracking-widest uppercase text-foreground">
+            {t('cart.checkout')}
+          </span>
+        </StarBorder>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4 bg-card p-6 rounded-lg">
           {(['name', 'email', 'phone', 'address'] as const).map(field => (
@@ -123,12 +123,11 @@ const Cart = () => {
               className="w-full bg-background border border-border rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-ring resize-none"
             />
           </div>
-          <button
-            type="submit"
-            className="w-full bg-lavender text-foreground py-3 rounded-sm text-sm tracking-widest uppercase hover:opacity-90 transition-opacity"
-          >
-            {t('form.submit')}
-          </button>
+          <StarBorder as="button" type="submit" color="#b892c9" speed="5s" fullWidth>
+            <span className="block w-full py-3 text-sm tracking-widest uppercase text-foreground">
+              {t('form.submit')}
+            </span>
+          </StarBorder>
         </form>
       )}
     </div>
