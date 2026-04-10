@@ -160,8 +160,6 @@
     hsl(var(--lavender) / 0.4)
   );
   height: 2px;
-}
-    90deg,
     hsl(var(--lavender) / 0.4),
     hsl(var(--gold) / 0.6),
     hsl(var(--fuchsia) / 0.3),
