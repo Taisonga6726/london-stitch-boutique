@@ -4,7 +4,7 @@ import { getProducts } from '@/lib/products';
 import ProductCard from '@/components/ProductCard';
 import { Hand, MapPin, Sparkles } from 'lucide-react';
 import heroBanner from '@/assets/hero-banner.png';
-import logo from '@/assets/logo.png';
+import logo from '@/assets/logo-hero.png';
 
 const Index = () => {
   const { t } = useTranslation();
