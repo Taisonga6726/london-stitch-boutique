@@ -5,6 +5,7 @@ import ProductCard from '@/components/ProductCard';
 import { Hand, MapPin, Sparkles } from 'lucide-react';
 import heroBanner from '@/assets/hero-banner.png';
 import logo from '@/assets/logo-hero.png';
+import stAlbansImg from '@/assets/st-albans.jpg';
 
 const Index = () => {
   const { t } = useTranslation();
