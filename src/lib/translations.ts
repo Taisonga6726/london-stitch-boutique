@@ -9,16 +9,16 @@ export const translations = {
     'nav.terms': 'Terms & Conditions',
 
     // Hero
-    'hero.subtitle': 'Handcrafted knitted bags · London',
+    'hero.subtitle': 'Handcrafted knitted bags · St Albans',
     'hero.cta': 'Explore Collection',
 
     // About section
     'about.title': 'About the Brand',
-    'about.text': "Lora's Craft creates unique handcrafted knitted bags in London, combining traditional craftsmanship with contemporary design. Each piece is a work of art, made with care and attention to the finest details.",
-    'about.story1': "Lora's Craft was born from a lifelong passion for textile art. Lora, originally from Russia and now based in London, has been knitting since childhood. What began as a hobby grew into a true calling — creating unique handbags that blend old-world craft with modern London style.",
-    'about.story2': "Every Lora's Craft bag is made entirely by hand using premium European yarns — Italian cotton, merino wool, cashmere blends, and silk. Lora personally selects each skein, choosing colours and textures inspired by London's architecture, parks, and ever-changing skies. The process of creating a single bag takes from several days to two weeks.",
+    'about.text': "Lora's Craft creates unique handcrafted knitted bags in St Albans, combining traditional craftsmanship with contemporary design. Each piece is a work of art, made with care and attention to the finest details.",
+    'about.story1': "Lora's Craft was born from a lifelong passion for textile art. Lora, originally from Russia and now based in St Albans, has been knitting since childhood. What began as a hobby grew into a true calling — creating unique handbags that blend old-world craft with modern British style.",
+    'about.story2': "Every Lora's Craft bag is made entirely by hand using premium European yarns — Italian cotton, merino wool, cashmere blends, and silk. Lora personally selects each skein, choosing colours and textures inspired by St Albans' architecture, parks, and ever-changing skies. The process of creating a single bag takes from several days to two weeks.",
     'about.story3': "Lora's Craft is not just accessories — it's a philosophy of slow fashion. Each bag is a one-of-a-kind piece that carries the warmth of the maker's hands and a story of its own. Lora believes that true luxury lies in individuality, craftsmanship, and the connection between the artisan and the person who carries her work.",
-    'about.signature': "— Lora, founder of Lora's Craft · London",
+    'about.signature': "— Lora, founder of Lora's Craft · St Albans",
 
     // Featured
     'featured.title': 'Featured Collection',
@@ -28,8 +28,8 @@ export const translations = {
     'why.title': "Why Choose Lora's Craft",
     'why.handmade': 'Handmade',
     'why.handmadeDesc': 'Every bag is crafted by hand with premium European yarn, ensuring uniqueness and quality.',
-    'why.london': 'London Style',
-    'why.londonDesc': 'Inspired by the elegance and sophistication of London — its architecture, gardens, and fashion.',
+    'why.london': 'St Albans Style',
+    'why.londonDesc': 'Inspired by the elegance and charm of St Albans — its architecture, gardens, and heritage.',
     'why.unique': 'One of a Kind',
     'why.uniqueDesc': "No two bags are exactly alike — each piece carries Lora's personal touch and creative vision.",
 
@@ -68,12 +68,12 @@ export const translations = {
 
     // Delivery
     'delivery.title': 'Delivery & Shipping',
-    'delivery.london': 'London Delivery',
-    'delivery.londonText': 'Free delivery within Central London for orders over £150 (≈€175 / $190 / ₽17,700). Standard delivery across London: £10, 2–3 business days.',
+    'delivery.london': 'St Albans Delivery',
+    'delivery.londonText': 'Free delivery within St Albans for orders over £150 (≈€175 / $190 / ₽17,700). Standard delivery across St Albans: £10, 2–3 business days.',
     'delivery.uk': 'UK Delivery',
     'delivery.ukText': 'Royal Mail tracked delivery across the UK: £15, 3–5 business days. Free for orders over £200 (≈€234 / $254 / ₽23,600).',
     'delivery.international': 'International Shipping',
-    'delivery.internationalText': 'We ship worldwide. Please contact us for international shipping options and rates. Address: London, UK (full address upon request).',
+    'delivery.internationalText': 'We ship worldwide. Please contact us for international shipping options and rates. Address: St Albans, UK (full address upon request).',
 
     // Privacy
     'privacy.title': 'Privacy Policy',
@@ -124,16 +124,16 @@ export const translations = {
     'nav.terms': 'Публичная оферта',
 
     // Hero
-    'hero.subtitle': 'Авторские вязаные сумки ручной работы · Лондон',
+    'hero.subtitle': 'Авторские вязаные сумки ручной работы · Сент-Олбанс',
     'hero.cta': 'Смотреть коллекцию',
 
     // About section
     'about.title': 'О бренде',
-    'about.text': "Lora's Craft создаёт уникальные вязаные сумки ручной работы в Лондоне, сочетая традиционное мастерство с современным дизайном. Каждое изделие — произведение искусства, созданное с заботой и вниманием к мельчайшим деталям.",
-    'about.story1': "Lora's Craft родился из любви к текстильному искусству длиною в жизнь. Лора, родом из России, а сейчас живущая в Лондоне, вяжет с самого детства. То, что начиналось как хобби, переросло в настоящее призвание — создание уникальных сумок, сочетающих традиции ремесла и современный лондонский стиль.",
-    'about.story2': "Каждая сумка Lora's Craft полностью создаётся вручную из премиальной европейской пряжи — итальянского хлопка, шерсти мериноса, кашемировых и шёлковых смесей. Лора лично выбирает каждый моток, подбирая цвета и текстуры, вдохновлённые архитектурой Лондона, его парками и переменчивым небом. Процесс создания одной сумки занимает от нескольких дней до двух недель.",
+    'about.text': "Lora's Craft создаёт уникальные вязаные сумки ручной работы в Сент-Олбансе, сочетая традиционное мастерство с современным дизайном. Каждое изделие — произведение искусства, созданное с заботой и вниманием к мельчайшим деталям.",
+    'about.story1': "Lora's Craft родился из любви к текстильному искусству длиною в жизнь. Лора, родом из России, а сейчас живущая в Сент-Олбансе, вяжет с самого детства. То, что начиналось как хобби, переросло в настоящее призвание — создание уникальных сумок, сочетающих традиции ремесла и современный британский стиль.",
+    'about.story2': "Каждая сумка Lora's Craft полностью создаётся вручную из премиальной европейской пряжи — итальянского хлопка, шерсти мериноса, кашемировых и шёлковых смесей. Лора лично выбирает каждый моток, подбирая цвета и текстуры, вдохновлённые архитектурой Сент-Олбанса, его парками и переменчивым небом. Процесс создания одной сумки занимает от нескольких дней до двух недель.",
     'about.story3': "Lora's Craft — это не просто аксессуары, это философия осознанной моды. Каждая сумка — единственная в своём роде вещь, хранящая тепло рук мастера и свою собственную историю. Лора верит, что настоящая роскошь — в индивидуальности, мастерстве и связи между создателем и тем, кто носит её работу.",
-    'about.signature': "— Лора, основательница Lora's Craft · Лондон",
+    'about.signature': "— Лора, основательница Lora's Craft · Сент-Олбанс",
 
     // Featured
     'featured.title': 'Избранная коллекция',
@@ -143,8 +143,8 @@ export const translations = {
     'why.title': "Почему выбирают Lora's Craft",
     'why.handmade': 'Ручная работа',
     'why.handmadeDesc': 'Каждая сумка создаётся вручную из премиальной европейской пряжи, что гарантирует уникальность и качество.',
-    'why.london': 'Лондонский стиль',
-    'why.londonDesc': 'Вдохновлено элегантностью Лондона — его архитектурой, садами и модой.',
+    'why.london': 'Стиль Сент-Олбанса',
+    'why.londonDesc': 'Вдохновлено очарованием Сент-Олбанса — его архитектурой, садами и наследием.',
     'why.unique': 'Единственная в своём роде',
     'why.uniqueDesc': 'Нет двух одинаковых сумок — каждая несёт индивидуальный почерк и творческое видение Лоры.',
 
@@ -183,12 +183,12 @@ export const translations = {
 
     // Delivery
     'delivery.title': 'Доставка',
-    'delivery.london': 'Доставка по Лондону',
-    'delivery.londonText': 'Бесплатная доставка по центральному Лондону при заказе от £150 (≈€175 / $190 / ₽17 700). Стандартная доставка по Лондону: £10, 2–3 рабочих дня.',
+    'delivery.london': 'Доставка по Сент-Олбансу',
+    'delivery.londonText': 'Бесплатная доставка по Сент-Олбансу при заказе от £150 (≈€175 / $190 / ₽17 700). Стандартная доставка по Сент-Олбансу: £10, 2–3 рабочих дня.',
     'delivery.uk': 'Доставка по Великобритании',
     'delivery.ukText': 'Отслеживаемая доставка Royal Mail по всей Великобритании: £15, 3–5 рабочих дней. Бесплатно при заказе от £200 (≈€234 / $254 / ₽23 600).',
     'delivery.international': 'Международная доставка',
-    'delivery.internationalText': 'Мы отправляем по всему миру. Свяжитесь с нами для уточнения вариантов и стоимости. Адрес: Лондон, Великобритания (полный адрес по запросу).',
+    'delivery.internationalText': 'Мы отправляем по всему миру. Свяжитесь с нами для уточнения вариантов и стоимости. Адрес: Сент-Олбанс, Великобритания (полный адрес по запросу).',
 
     // Privacy
     'privacy.title': 'Политика конфиденциальности',
