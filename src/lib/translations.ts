@@ -165,7 +165,7 @@ export const translations = {
     'nav.terms': 'Публичная оферта',
 
     // Hero
-    'hero.subtitle': 'Авторские вязаные сумки ручной работы · Сент-Олбанс',
+    'hero.subtitle': 'Авторские вязаные сумки \nручной работы · Сент-Олбанс',
     'hero.cta': 'Смотреть коллекцию',
 
     // About section
