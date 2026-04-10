@@ -4,6 +4,7 @@ import { getProducts } from '@/lib/products';
 import ProductCard from '@/components/ProductCard';
 import { Hand, MapPin, Sparkles } from 'lucide-react';
 import heroBanner from '@/assets/hero-banner.png';
+import logo from '@/assets/logo.png';
 
 const Index = () => {
   const { t } = useTranslation();
@@ -22,9 +23,7 @@ const Index = () => {
 
       {/* Brand Name */}
       <section className="text-center py-12 px-4">
-        <h1 className="text-gold-3d font-display italic text-5xl md:text-7xl font-bold mb-4 tracking-wide">
-          Lora's Craft
-        </h1>
+        <img src={logo} alt="Lora's Craft" className="h-32 md:h-48 w-auto mx-auto mb-4" />
         <p className="text-lg md:text-xl text-muted-foreground font-body tracking-wide mb-6">
           {t('hero.subtitle')}
         </p>
