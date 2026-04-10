@@ -1,3 +1,12 @@
+import bagBerryDuo from '@/assets/products/bag-berry-duo.jpg';
+import bagBurgundyCream from '@/assets/products/bag-burgundy-cream.jpg';
+import bagLavender from '@/assets/products/bag-lavender.jpg';
+import bagOlive from '@/assets/products/bag-olive.jpg';
+import bagRainbow from '@/assets/products/bag-rainbow.jpg';
+import bagYellow from '@/assets/products/bag-yellow.jpg';
+import bagRedJacket from '@/assets/products/bag-red-jacket.jpg';
+import bagPinkJacket from '@/assets/products/bag-pink-jacket.jpg';
+
 export interface Product {
   id: string;
   name: { en: string; ru: string };
