@@ -12,16 +12,17 @@ const Shop = () => {
   const products = getProducts();
 
   const subcategories = useMemo(() => {
+    if (category === 'all') return [];
     const subs = new Set<string>();
     products.forEach(p => {
-      if (p.category === 'accessories' && p.subcategory) subs.add(p.subcategory);
+      if (p.category === category && p.subcategory) subs.add(p.subcategory);
     });
     return Array.from(subs);
-  }, [products]);
+  }, [products, category]);
 
   const filtered = useMemo(() => {
     let result = category === 'all' ? products : products.filter(p => p.category === category);
-    if (category === 'accessories' && subcategory) {
+    if (subcategory) {
       result = result.filter(p => p.subcategory === subcategory);
     }
     return result;
@@ -58,7 +59,7 @@ const Shop = () => {
       </div>
 
       {/* Subcategory filters */}
-      {category === 'accessories' && subcategories.length > 0 && (
+      {category !== 'all' && subcategories.length > 0 && (
         <div className="flex justify-center gap-3 mb-6 flex-wrap">
           <button
             onClick={() => setSubcategory(null)}
@@ -66,7 +67,7 @@ const Shop = () => {
               !subcategory ? 'bg-accent text-accent-foreground' : 'bg-muted text-muted-foreground hover:text-foreground'
             }`}
           >
-            {t('catalog.allAccessories')}
+            {t('catalog.allSubcategories')}
           </button>
           {subcategories.map(sub => (
             <button
