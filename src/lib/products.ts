@@ -17,11 +17,13 @@ export interface Product {
   name: { en: string; ru: string };
   price: number;
   image: string;
+  images?: string[];
   video?: string;
   category: 'tote' | 'clutch' | 'crossbody' | 'mini';
   materials: { en: string; ru: string };
   dimensions: { en: string; ru: string };
   description: { en: string; ru: string };
+  sortOrder?: number;
 }
 
 export interface CartItem {
@@ -213,4 +215,13 @@ export function updateOrderStatus(orderId: string, status: Order['status']) {
     orders[idx].status = status;
     localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
   }
+}
+
+export function deleteOrder(orderId: string) {
+  const orders = getOrders().filter(o => o.id !== orderId);
+  localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+}
+
+export function getProductImage(product: Product): string {
+  return (product.images && product.images.length > 0) ? product.images[0] : product.image;
 }

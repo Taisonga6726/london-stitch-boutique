@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Product } from '@/lib/products';
+import { Product, getProductImage } from '@/lib/products';
 import { useTranslation } from '@/contexts/LanguageContext';
 import { formatPriceShort } from '@/lib/utils';
 import { Play } from 'lucide-react';
@@ -18,7 +18,7 @@ const ProductCard = ({ product }: Props) => {
     >
       <div className="aspect-[3/4] overflow-hidden rounded-lg bg-muted mb-3 relative">
         <img
-          src={product.image}
+          src={getProductImage(product)}
           alt={product.name[lang]}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           loading="lazy"
