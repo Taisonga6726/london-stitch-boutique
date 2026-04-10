@@ -115,6 +115,14 @@ export const translations = {
     'admin.moveDown': 'Move down',
     'admin.addImages': 'Add photos (up to 5)',
     'admin.mainImage': 'Main image',
+    'admin.dashboard': 'Dashboard',
+    'admin.totalOrders': 'Total Orders',
+    'admin.totalProducts': 'Total Products',
+    'admin.totalSales': 'Total Sales',
+    'admin.todaySales': 'Today\'s Sales',
+    'admin.inStock': 'In Stock',
+    'admin.outOfStock': 'Out of Stock',
+    'admin.filterCategory': 'Category',
 
     // Product fields
     'field.name': 'Name',
@@ -242,6 +250,14 @@ export const translations = {
     'admin.moveDown': 'Вниз',
     'admin.addImages': 'Добавить фото (до 5)',
     'admin.mainImage': 'Главное фото',
+    'admin.dashboard': 'Дашборд',
+    'admin.totalOrders': 'Всего заказов',
+    'admin.totalProducts': 'Всего товаров',
+    'admin.totalSales': 'Общая сумма',
+    'admin.todaySales': 'Продажи сегодня',
+    'admin.inStock': 'В наличии',
+    'admin.outOfStock': 'Нет в наличии',
+    'admin.filterCategory': 'Категория',
 
     // Product fields
     'field.name': 'Название',
