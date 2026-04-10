@@ -12,7 +12,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Brand */}
           <div>
-            <img src={logo} alt="Lora's Craft" className="h-20 w-auto mb-3 logo-glow" />
+            <img src={logo} alt="Larisa Ward" className="h-20 w-auto mb-3 logo-glow" />
             <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
               {t('hero.subtitle')}
             </p>

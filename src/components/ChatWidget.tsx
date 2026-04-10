@@ -64,8 +64,8 @@ export default function ChatWidget() {
       const greeting: Msg = {
         role: 'assistant',
         content: lang === 'ru'
-          ? `Здравствуйте, ${name.trim()}! 👋 Я ваш помощник в Lora's Craft. Помогу выбрать сумку или аксессуар, рассчитаю стоимость и оформлю заказ. Что вас интересует?`
-          : `Hello, ${name.trim()}! 👋 I'm your assistant at Lora's Craft. I can help you choose a bag or accessory, calculate costs, and place an order. What are you looking for?`,
+          ? `Здравствуйте, ${name.trim()}! 👋 Я ваш помощник в Larisa Ward. Помогу выбрать сумку или аксессуар, рассчитаю стоимость и оформлю заказ. Что вас интересует?`
+          : `Hello, ${name.trim()}! 👋 I'm your assistant at Larisa Ward. I can help you choose a bag or accessory, calculate costs, and place an order. What are you looking for?`,
       };
       setMessages([greeting]);
 
@@ -216,7 +216,7 @@ export default function ChatWidget() {
           <div className="flex items-center justify-between px-4 py-3 bg-accent text-accent-foreground">
             <div className="flex items-center gap-2">
               <MessageCircle size={18} />
-              <span className="font-display text-sm font-semibold">Lora's Craft</span>
+              <span className="font-display text-sm font-semibold">Larisa Ward</span>
             </div>
             <button onClick={() => setOpen(false)} className="hover:opacity-70">
               <X size={18} />
