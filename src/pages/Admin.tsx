@@ -318,11 +318,6 @@ const Admin = () => {
     { value: 'accessories', label: t('catalog.accessories') },
   ];
 
-  const filteredChatSessions = useMemo(() => {
-    if (chatFilter === 'active') return chatSessions.filter(s => s.status === 'active');
-    if (chatFilter === 'tickets') return chatSessions.filter(s => s.has_ticket);
-    return chatSessions;
-  }, [chatSessions, chatFilter]);
 
   const handleCloseChat = async (sessionId: string) => {
     await supabase.from('chat_sessions').update({ status: 'closed' }).eq('id', sessionId);
