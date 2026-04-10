@@ -43,6 +43,8 @@ export interface Order {
 }
 
 const PRODUCTS_KEY = 'lkb-products';
+const PRODUCTS_VERSION_KEY = 'lkb-products-version';
+const PRODUCTS_VERSION = 'v2';
 const ORDERS_KEY = 'lkb-orders';
 
 export const defaultProducts: Product[] = [
