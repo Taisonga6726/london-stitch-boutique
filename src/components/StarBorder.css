@@ -3,6 +3,18 @@
   position: relative;
   border-radius: 9999px;
   overflow: hidden;
+  transition: filter 0.3s ease, transform 0.2s ease;
+}
+
+.star-border-container:hover {
+  filter: brightness(1.3) drop-shadow(0 0 12px rgba(208, 168, 215, 0.6));
+  transform: scale(1.03);
+}
+
+.star-border-container:hover .border-gradient-bottom,
+.star-border-container:hover .border-gradient-top {
+  opacity: 1 !important;
+  filter: brightness(1.5);
 }
 
 .star-border-container.star-border-full {
