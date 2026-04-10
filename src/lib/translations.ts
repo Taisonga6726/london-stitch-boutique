@@ -119,7 +119,7 @@ export const translations = {
     'nav.home': 'Главная',
     'nav.shop': 'Каталог',
     'nav.delivery': 'Доставка',
-    'nav.about': 'О нас',
+    'nav.about': 'Обо  мне',
     'nav.privacy': 'Политика конфиденциальности',
     'nav.terms': 'Публичная оферта',
 
