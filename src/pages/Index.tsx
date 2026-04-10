@@ -4,7 +4,7 @@ import { getProducts } from '@/lib/products';
 import ProductCard from '@/components/ProductCard';
 import StarBorder from '@/components/StarBorder';
 import { Hand, MapPin, Sparkles } from 'lucide-react';
-import heroBanner from '@/assets/hero-banner.png';
+import heroBanner from '@/assets/loras-banner.png';
 import stAlbansImg from '@/assets/st-albans.jpg';
 
 const Index = () => {
@@ -22,20 +22,19 @@ const Index = () => {
         />
       </section>
 
-      {/* Brand Name */}
-      <section className="text-center py-12 px-4">
-        <StarBorder as={Link} to="/shop" color="#d0a8d7" speed="5s">
-          <span className="inline-block px-8 py-3 text-sm tracking-widest uppercase border-4 font-medium rounded-3xl opacity-75 shadow-xl bg-[#ab92d3] border-fuchsia border-double text-[#f5eef6] font-sans">
-            {t('hero.cta')}
-          </span>
-        </StarBorder>
-      </section>
-
       {/* About */}
-      <section className="container mx-auto px-4 py-10 max-w-2xl text-center">
-        <h2 className="font-display text-2xl md:text-3xl font-semibold mb-3">{t('about.title')}</h2>
-        <p className="text-xl text-center mb-6 bg-card md:text-3xl font-sans text-[#89069d] font-bold">Lora's Craft — Мастерство Лоры.</p>
-        <p className="text-muted-foreground leading-relaxed whitespace-pre-wrap">{t('about.text')}</p>
+      <section className="container mx-auto px-4 py-12 max-w-2xl text-center">
+        <h2 className="font-display text-2xl md:text-3xl font-semibold mb-4">Авторские вязаные сумки от Lora's</h2>
+        <p className="text-muted-foreground leading-relaxed text-base md:text-lg">
+          Lora's — уникальные вязаные сумки ручной работы, изготовленные из высококачественной европейской пряжи.
+        </p>
+        <div className="mt-8">
+          <StarBorder as={Link} to="/shop" color="#d0a8d7" speed="5s">
+            <span className="inline-block px-8 py-3 text-sm tracking-widest uppercase font-medium rounded-3xl shadow-xl bg-[#ab92d3] text-[#f5eef6] font-sans">
+              {t('hero.cta')}
+            </span>
+          </StarBorder>
+        </div>
       </section>
 
       {/* Featured */}
