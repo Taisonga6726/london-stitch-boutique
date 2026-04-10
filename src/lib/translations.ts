@@ -15,7 +15,7 @@ export const translations = {
     // About section
     'about.title': 'About the Brand',
     'about.text': "Lora's Craft creates unique handcrafted knitted bags in St Albans, combining traditional craftsmanship with contemporary design. Each piece is a work of art, made with care and attention to the finest details.",
-    'about.story1': "Lora's Craft was born from a lifelong passion for textile art. Lora, originally from Russia and now based in St Albans, has been knitting since childhood. What began as a hobby grew into a true calling — creating unique handbags that blend old-world craft with modern British style.",
+    'about.story1': "Larisa Ward was born from a lifelong passion for textile art. Lora, originally from Russia and now based in St Albans, has been knitting since childhood. What began as a hobby grew into a true calling — creating unique handbags that blend old-world craft with modern British style.",
     'about.story2': "Every Lora's Craft bag is made entirely by hand using premium European yarns — Italian cotton, merino wool, cashmere blends, and silk. Lora personally selects each skein, choosing colours and textures inspired by St Albans' architecture, parks, and ever-changing skies. The process of creating a single bag takes from several days to two weeks.",
     'about.story3': "Lora's Craft is not just accessories — it's a philosophy of slow fashion. Each bag is a one-of-a-kind piece that carries the warmth of the maker's hands and a story of its own. Lora believes that true luxury lies in individuality, craftsmanship, and the connection between the artisan and the person who carries her work.",
     'about.signature': "— Lora, founder of Lora's Craft · St Albans",
@@ -171,7 +171,7 @@ export const translations = {
     // About section
     'about.title': 'О бренде',
     'about.text': "Lora's Craft создаёт уникальные вязаные сумки ручной работы в Сент-Олбансе, сочетая традиционное мастерство с современным дизайном. Каждое изделие — произведение искусства, созданное с заботой и вниманием к мельчайшим деталям.",
-    'about.story1': "Lora's Craft родилась из любви к текстильному искусству длиною в жизнь. Лора, родом из России, а сейчас живущая в Сент-Олбансе, вяжет с самого детства. То, что начиналось как хобби, переросло в настоящее призвание — создание уникальных сумок, сочетающих традиции ремесла и современный британский стиль.",
+    'about.story1': "Larisa Ward родилась из любви к текстильному искусству длиною в жизнь. Лора, родом из России, а сейчас живущая в Сент-Олбансе, вяжет с самого детства. То, что начиналось как хобби, переросло в настоящее призвание — создание уникальных сумок, сочетающих традиции ремесла и современный британский стиль.",
     'about.story2': "Каждая сумка Lora's Craft полностью создаётся вручную из премиальной европейской пряжи — итальянского хлопка, шерсти мериноса, кашемировых и шёлковых смесей. Лора лично выбирает каждый моток, подбирая цвета и текстуры, вдохновлённые архитектурой Сент-Олбанса, его парками и переменчивым небом. Процесс создания одной сумки занимает от нескольких дней до двух недель.",
     'about.story3': "Lora's Craft — это не просто аксессуары, это философия осознанной моды. Каждая сумка — единственная в своём роде вещь, хранящая тепло рук мастера и свою собственную историю. Лора верит, что настоящая роскошь — в индивидуальности, мастерстве и связи между создателем и тем, кто носит её работу.",
     'about.signature': "— Лора, основательница Lora's Craft · Сент-Олбанс",
