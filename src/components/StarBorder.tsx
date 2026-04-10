@@ -16,7 +16,7 @@ const StarBorder: React.FC<StarBorderProps> = ({
   className = '',
   color = '#d0a8d7',
   speed = '6s',
-  thickness = 2,
+  thickness = 3,
   fullWidth = false,
   children,
   style,
