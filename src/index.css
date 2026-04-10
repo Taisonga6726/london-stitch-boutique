@@ -129,7 +129,40 @@
 }
 
 
+
 /* Logo glow 3D effect */
+.logo-glow {
+  filter: drop-shadow(0 0 8px hsl(var(--gold-glow) / 0.5))
+          drop-shadow(0 0 20px hsl(var(--gold-glow) / 0.3))
+          drop-shadow(0 4px 8px hsl(var(--lavender) / 0.4));
+  animation: logo-shimmer 3s ease-in-out infinite;
+}
+
+@keyframes logo-shimmer {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px hsl(var(--gold-glow) / 0.5))
+            drop-shadow(0 0 20px hsl(var(--gold-glow) / 0.3))
+            drop-shadow(0 4px 8px hsl(var(--lavender) / 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px hsl(var(--gold-glow) / 0.7))
+            drop-shadow(0 0 30px hsl(var(--gold-glow) / 0.45))
+            drop-shadow(0 6px 12px hsl(var(--lavender) / 0.5));
+  }
+}
+
+/* Yarn texture decorative border */
+.yarn-border {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--lavender) / 0.4),
+    hsl(var(--gold) / 0.6),
+    hsl(var(--fuchsia) / 0.3),
+    hsl(var(--gold) / 0.6),
+    hsl(var(--lavender) / 0.4)
+  );
+  height: 2px;
+}
 .logo-glow {
   filter: drop-shadow(0 0 8px hsl(var(--gold-glow) / 0.5))
           drop-shadow(0 0 20px hsl(var(--gold-glow) / 0.3))
