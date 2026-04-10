@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useTranslation } from '@/contexts/LanguageContext';
 import { useCart } from '@/contexts/CartContext';
-import { getProducts } from '@/lib/products';
+import { getProducts, getProductImage } from '@/lib/products';
 import ProductCard from '@/components/ProductCard';
 import { ShoppingBag, Play } from 'lucide-react';
 import { toast } from 'sonner';
@@ -15,6 +15,7 @@ const ProductDetail = () => {
   const products = getProducts();
   const product = products.find(p => p.id === id);
   const [showVideo, setShowVideo] = useState(false);
+  const [selectedImageIdx, setSelectedImageIdx] = useState(0);
 
   if (!product) {
     return (
@@ -25,6 +26,7 @@ const ProductDetail = () => {
     );
   }
 
+  const allImages = (product.images && product.images.length > 0) ? product.images : [product.image];
   const related = products.filter(p => p.id !== product.id && p.category === product.category).slice(0, 3);
 
   const handleAdd = () => {
@@ -42,8 +44,8 @@ const ProductDetail = () => {
               <video src={product.video} controls autoPlay className="w-full h-full object-contain bg-black" />
             ) : (
               <>
-                <img src={product.image} alt={product.name[lang]} className="w-full h-full object-cover" />
-                {product.video && (
+                <img src={allImages[selectedImageIdx] || getProductImage(product)} alt={product.name[lang]} className="w-full h-full object-cover" />
+                {product.video && !showVideo && (
                   <button
                     onClick={() => setShowVideo(true)}
                     className="absolute inset-0 flex items-center justify-center bg-foreground/20 hover:bg-foreground/30 transition-colors"
@@ -56,7 +58,33 @@ const ProductDetail = () => {
               </>
             )}
           </div>
-          {showVideo && product.video && (
+          {/* Thumbnails */}
+          {allImages.length > 1 && (
+            <div className="flex gap-2">
+              {allImages.map((img, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => { setSelectedImageIdx(idx); setShowVideo(false); }}
+                  className={`w-16 h-20 rounded-md overflow-hidden border-2 transition-colors ${
+                    selectedImageIdx === idx && !showVideo ? 'border-accent' : 'border-transparent hover:border-accent/50'
+                  }`}
+                >
+                  <img src={img} alt="" className="w-full h-full object-cover" />
+                </button>
+              ))}
+              {product.video && (
+                <button
+                  onClick={() => setShowVideo(true)}
+                  className={`w-16 h-20 rounded-md overflow-hidden border-2 flex items-center justify-center bg-muted transition-colors ${
+                    showVideo ? 'border-accent' : 'border-transparent hover:border-accent/50'
+                  }`}
+                >
+                  <Play size={16} className="text-accent" />
+                </button>
+              )}
+            </div>
+          )}
+          {showVideo && product.video && allImages.length <= 1 && (
             <button onClick={() => setShowVideo(false)} className="text-xs text-accent hover:underline">
               {lang === 'ru' ? '← Показать фото' : '← Show photo'}
             </button>
