@@ -25,7 +25,7 @@ export const translations = {
     'featured.viewAll': 'View All',
 
     // Why us
-    'why.title': "Why Choose Larisa Ward",
+    'why.title': "Why Choose \tLora’s Craft ",
     'why.handmade': 'Handmade',
     'why.handmadeDesc': 'Every bag is crafted by hand with premium European yarn, ensuring uniqueness and quality.',
     'why.london': 'St Albans Style',
@@ -181,7 +181,7 @@ export const translations = {
     'featured.viewAll': 'Смотреть все',
 
     // Why us
-    'why.title': "Почему выбирают Larisa Ward",
+    'why.title': "Почему выбирают \tLora’s Craft ",
     'why.handmade': 'Ручная работа',
     'why.handmadeDesc': 'Каждая сумка создаётся вручную из премиальной европейской пряжи, что гарантирует уникальность и качество.',
     'why.london': 'Стиль Сент-Олбанса',
