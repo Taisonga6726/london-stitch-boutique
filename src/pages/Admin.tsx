@@ -193,6 +193,12 @@ const Admin = () => {
     }
   }, [authed, loadChats]);
 
+  const filteredChatSessions = useMemo(() => {
+    if (chatFilter === 'active') return chatSessions.filter(s => s.status === 'active');
+    if (chatFilter === 'tickets') return chatSessions.filter(s => s.has_ticket);
+    return chatSessions;
+  }, [chatSessions, chatFilter]);
+
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     if (pass === ADMIN_PASS) setAuthed(true);
