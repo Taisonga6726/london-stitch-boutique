@@ -5,7 +5,7 @@ import { formatMainPrice } from '@/lib/utils';
 import { Trash2, Edit, Plus, LogOut, X, Film, Search, ChevronUp, ChevronDown, AlertTriangle, Package, ShoppingCart, BarChart3, CircleDot, MessageSquare, Ticket } from 'lucide-react';
 import { toast } from 'sonner';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { supabase } from '@/integrations/supabase/client';
+
 import StarBorder from '@/components/StarBorder';
 
 const ADMIN_PASS = 'larisa2024';
@@ -173,18 +173,38 @@ const Admin = () => {
     };
   }, [orders, products]);
 
-  const loadChats = useCallback(async () => {
-    const { data: sessions } = await supabase.from('chat_sessions').select('*').order('created_at', { ascending: false });
-    if (sessions) setChatSessions(sessions as ChatSession[]);
-    const { data: tickets } = await supabase.from('chat_tickets').select('*');
-    if (tickets) setChatTickets(tickets as ChatTicket[]);
+  const adminFetch = useCallback(async (action: string, extra: Record<string, string> = {}) => {
+    const resp = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/admin-data`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` },
+      body: JSON.stringify({ password: ADMIN_PASS, action, ...extra }),
+    });
+    if (!resp.ok) throw new Error('Admin fetch failed');
+    return resp.json();
   }, []);
 
+  const loadChats = useCallback(async () => {
+    try {
+      const [sessResp, tickResp] = await Promise.all([
+        adminFetch('get_sessions'),
+        adminFetch('get_tickets'),
+      ]);
+      if (sessResp.sessions) setChatSessions(sessResp.sessions as ChatSession[]);
+      if (tickResp.tickets) setChatTickets(tickResp.tickets as ChatTicket[]);
+    } catch (err) {
+      console.error('Failed to load chats:', err);
+    }
+  }, [adminFetch]);
+
   const loadChatMessages = useCallback(async (sessionId: string) => {
-    const { data } = await supabase.from('chat_messages').select('*').eq('session_id', sessionId).order('created_at', { ascending: true });
-    if (data) setChatMessages(data as ChatMessage[]);
-    setSelectedChatId(sessionId);
-  }, []);
+    try {
+      const resp = await adminFetch('get_messages', { session_id: sessionId });
+      if (resp.messages) setChatMessages(resp.messages as ChatMessage[]);
+      setSelectedChatId(sessionId);
+    } catch (err) {
+      console.error('Failed to load messages:', err);
+    }
+  }, [adminFetch]);
 
   useEffect(() => {
     if (authed) {
@@ -323,13 +343,13 @@ const Admin = () => {
 
 
   const handleCloseChat = async (sessionId: string) => {
-    await supabase.from('chat_sessions').update({ status: 'closed' }).eq('id', sessionId);
+    await adminFetch('close_session', { session_id: sessionId });
     loadChats();
     toast.success(lang === 'ru' ? 'Сессия закрыта' : 'Session closed');
   };
 
   const handleResolveTicket = async (ticketId: string) => {
-    await supabase.from('chat_tickets').update({ status: 'resolved' }).eq('id', ticketId);
+    await adminFetch('resolve_ticket', { ticket_id: ticketId });
     loadChats();
     toast.success(lang === 'ru' ? 'Тикет решён' : 'Ticket resolved');
   };
