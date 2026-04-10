@@ -6,6 +6,7 @@ import { getProducts, getProductImage } from '@/lib/products';
 import ProductCard from '@/components/ProductCard';
 import { ShoppingBag, Play } from 'lucide-react';
 import { toast } from 'sonner';
+import StarBorder from '@/components/StarBorder';
 import { formatMainPrice, formatOtherPrices } from '@/lib/utils';
 
 const ProductDetail = () => {
