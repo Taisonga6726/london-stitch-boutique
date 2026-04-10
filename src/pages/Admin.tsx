@@ -122,6 +122,13 @@ const Admin = () => {
   const [productCategoryFilter, setProductCategoryFilter] = useState<CategoryFilter>('all');
   const [confirmDeleteProduct, setConfirmDeleteProduct] = useState<string | null>(null);
 
+  // Chat state
+  const [chatSessions, setChatSessions] = useState<ChatSession[]>([]);
+  const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
+  const [chatTickets, setChatTickets] = useState<ChatTicket[]>([]);
+  const [chatFilter, setChatFilter] = useState<'all' | 'active' | 'tickets'>('all');
+  const [selectedChatId, setSelectedChatId] = useState<string | null>(null);
+
   const filteredOrders = useMemo(() => {
     const sorted = [...orders].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
     if (orderFilter === 'all') return sorted;
