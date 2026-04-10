@@ -1,39 +1,29 @@
 
 
-# Plan: Add StarBorder animated button component
+# Plan: Fix StarBorder glow animation
 
-## What we're building
-A reusable `StarBorder` wrapper component with an animated glowing border effect, adapted to the site's brand colors (lavender/purple palette). It will be applied to the main CTA buttons across the site.
+## Problem
+The StarBorder glow effect is invisible because:
+1. The radial gradient is too small (`transparent 10%` — almost no visible glow)
+2. The container padding (`thickness: 1px`) leaves no room for the glow to show
+3. The inner background fully covers the animated gradient layers
 
-## Steps
+## Changes
 
-### 1. Create StarBorder component
-Create `src/components/StarBorder.tsx` — a TypeScript/React adaptation of the provided code. Key adaptations:
-- Default color: `#b892c9` (site's lavender) instead of `white`
-- Inner content background: transparent/inherit from parent instead of black
-- Inner border color: matches site theme (`border-border`)
-- Rounded corners: `rounded-sm` to match existing buttons
-- Supports `as` prop for rendering as `Link`, `button`, or any element
+### 1. Fix `StarBorder.css`
+- Increase gradient layer height from `50%` to `100%` for more coverage
+- Remove the negative offsets (`bottom: -12px`, `top: -12px`) that push gradients out of view
+- Keep `.star-border-inner` background as `hsl(var(--background))` (site theme)
+- Add small margin inside inner content so the glow peeks through around the border
 
-### 2. Create StarBorder CSS
-Create `src/components/StarBorder.css` with the keyframes and positioning styles from the provided code, adjusted:
-- `border-radius` changed from `20px` to `2px` (rounded-sm)
-- `.inner-content` background uses CSS variable `var(--background)` or transparent instead of black
-- Text color inherits from parent
+### 2. Fix `StarBorder.tsx`
+- Change radial gradient from `transparent 10%` to `transparent 70%` so the glow blob is much larger and visible
+- Increase default `thickness` from `1` to `2` so there's padding for the glow to show
+- Change default color to `#d0a8d7` (matching button bg — lavender)
 
-### 3. Apply StarBorder to main buttons
-Update these buttons to wrap with `StarBorder`:
+### 3. Update `Index.tsx` button
+- Change StarBorder `color` prop to `#d0a8d7` to match the button's lavender background
+- Keep the `bg-[#d0a8d7]` on the inner span as-is
 
-- **Index.tsx** (line 29-34): Hero CTA "Shop Collection" button
-- **Cart.tsx** (line 93-98): Checkout button
-- **Cart.tsx** (line 126-131): Submit order button
-- **Admin.tsx** (line 219): Login button
-
-Small utility buttons (quantity +/-, delete, tabs, filters) will NOT get the effect — only primary action buttons.
-
-## Technical details
-- Component file: `src/components/StarBorder.tsx`
-- CSS file: `src/components/StarBorder.css`
-- The `StarBorder` component will accept `as` prop to render as `Link` (from react-router) or `button`
-- Color defaults to `#b892c9`, speed to `6s`
+No changes to Cart.tsx or Admin.tsx buttons beyond what the color default handles.
 
