@@ -5,6 +5,7 @@ import ProductCard from '@/components/ProductCard';
 import { Hand, MapPin, Sparkles } from 'lucide-react';
 import heroBanner from '@/assets/hero-banner.png';
 import logo from '@/assets/logo-hero.png';
+import stAlbansImg from '@/assets/st-albans.jpg';
 
 const Index = () => {
   const { t } = useTranslation();
@@ -72,6 +73,9 @@ const Index = () => {
               <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
             </div>
           ))}
+        </div>
+        <div className="mt-12 max-w-2xl mx-auto rounded-lg overflow-hidden shadow-lg">
+          <img src={stAlbansImg} alt="St Albans, England" loading="lazy" width={800} height={536} className="w-full h-auto" />
         </div>
       </section>
     </div>
