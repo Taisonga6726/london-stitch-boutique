@@ -1,69 +1,39 @@
 
 
-## ИИ-чат-бот для Lora's Craft
+# Plan: Add StarBorder animated button component
 
-Для работы ИИ-чата нужен бэкенд. Подключим Lovable Cloud (Supabase) — это даст ИИ-шлюз, базу данных для хранения чатов и edge function.
+## What we're building
+A reusable `StarBorder` wrapper component with an animated glowing border effect, adapted to the site's brand colors (lavender/purple palette). It will be applied to the main CTA buttons across the site.
 
-### Архитектура
+## Steps
 
-```text
-┌──────────────┐     ┌──────────────────┐     ┌─────────────────┐
-│  Chat Widget │────▶│ Edge Function     │────▶│ Lovable AI      │
-│  (React)     │     │ /chat-assistant   │     │ Gateway (Gemini) │
-└──────────────┘     └──────────────────┘     └─────────────────┘
-       │                     │
-       │              ┌──────┴──────┐
-       └─────────────▶│  Supabase   │
-                      │  DB: chats, │
-                      │  messages,  │
-                      │  tickets    │
-                      └─────────────┘
-```
+### 1. Create StarBorder component
+Create `src/components/StarBorder.tsx` — a TypeScript/React adaptation of the provided code. Key adaptations:
+- Default color: `#b892c9` (site's lavender) instead of `white`
+- Inner content background: transparent/inherit from parent instead of black
+- Inner border color: matches site theme (`border-border`)
+- Rounded corners: `rounded-sm` to match existing buttons
+- Supports `as` prop for rendering as `Link`, `button`, or any element
 
-### Компоненты
+### 2. Create StarBorder CSS
+Create `src/components/StarBorder.css` with the keyframes and positioning styles from the provided code, adjusted:
+- `border-radius` changed from `20px` to `2px` (rounded-sm)
+- `.inner-content` background uses CSS variable `var(--background)` or transparent instead of black
+- Text color inherits from parent
 
-**1. БД (3 таблицы)**
-- `chat_sessions` — id, name, phone, created_at, has_ticket, status (active/closed)
-- `chat_messages` — id, session_id, role (user/assistant/system), content, created_at
-- `chat_tickets` — id, session_id, reason, created_at, status (open/resolved)
+### 3. Apply StarBorder to main buttons
+Update these buttons to wrap with `StarBorder`:
 
-**2. Edge Function `chat-assistant`**
-- Получает историю сообщений + session_id
-- System prompt содержит каталог товаров (название, цена, описание, наличие)
-- ИИ помогает выбрать товар, считает итог, оформляет заявку (создаёт Order в localStorage-формате)
-- Если пользователь просит оператора → создаёт тикет в `chat_tickets`
-- Стриминг ответов (SSE)
+- **Index.tsx** (line 29-34): Hero CTA "Shop Collection" button
+- **Cart.tsx** (line 93-98): Checkout button
+- **Cart.tsx** (line 126-131): Submit order button
+- **Admin.tsx** (line 219): Login button
 
-**3. Виджет `ChatWidget.tsx`** (правый нижний угол)
-- Кнопка с иконкой чата (MessageCircle)
-- При открытии: форма ввода имени + телефона + чекбокс «Принимаю политику конфиденциальности»
-- После регистрации: чат-интерфейс с историей сообщений
-- Кнопка «Позвать оператора»
-- Markdown-рендеринг ответов ИИ
+Small utility buttons (quantity +/-, delete, tabs, filters) will NOT get the effect — only primary action buttons.
 
-**4. Админка — вкладка «Чаты»**
-- Список всех сессий (имя, телефон, дата, статус, есть ли тикет)
-- Просмотр переписки
-- Тикеты помечены значком
-- Фильтр: все / с тикетами / активные
-
-### Файлы
-
-| Файл | Действие |
-|---|---|
-| Миграция БД | 3 таблицы + RLS |
-| `supabase/functions/chat-assistant/index.ts` | Edge function с ИИ |
-| `src/components/ChatWidget.tsx` | Виджет чата |
-| `src/App.tsx` | Добавить `<ChatWidget />` |
-| `src/pages/Admin.tsx` | Вкладка «Чаты» |
-| `src/lib/translations.ts` | Ключи для чата |
-
-### System prompt ИИ
-
-ИИ получит полный каталог товаров (из БД/products) и будет:
-- Отвечать на вопросы о товарах на языке пользователя
-- Помогать выбрать сумку/аксессуар
-- Считать стоимость заказа
-- Оформлять заявку (возвращать structured output с данными заказа)
-- При затруднениях — предлагать связаться с оператором
+## Technical details
+- Component file: `src/components/StarBorder.tsx`
+- CSS file: `src/components/StarBorder.css`
+- The `StarBorder` component will accept `as` prop to render as `Link` (from react-router) or `button`
+- Color defaults to `#b892c9`, speed to `6s`
 
