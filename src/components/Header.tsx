@@ -24,7 +24,7 @@ const Header = () => {
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex items-center">
-          <img src={logo} alt="Lora's Craft" className="h-12 md:h-14 w-auto" />
+          <img src={logo} alt="Lora's Craft" className="h-16 md:h-20 w-auto" />
         </Link>
 
         {/* Desktop nav */}
