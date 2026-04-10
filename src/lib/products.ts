@@ -12,10 +12,21 @@ import bagPlumLattice from '@/assets/products/bag-plum-lattice.jpg';
 import bagPurpleBraid from '@/assets/products/bag-purple-braid.webp';
 import bagBlackBlush from '@/assets/products/bag-black-blush.png';
 
+export type Currency = 'GBP' | 'EUR' | 'USD' | 'RUB';
+
+export const CURRENCY_SYMBOLS: Record<Currency, string> = {
+  GBP: '£',
+  EUR: '€',
+  USD: '$',
+  RUB: '₽',
+};
+
 export interface Product {
   id: string;
   name: { en: string; ru: string };
   price: number;
+  currency: Currency;
+  prices?: Partial<Record<Currency, number>>;
   image: string;
   images?: string[];
   video?: string;
