@@ -40,7 +40,7 @@ const Index = () => {
       {/* About */}
       <section className="container mx-auto px-4 py-20 max-w-2xl text-center">
         <h2 className="font-display text-2xl md:text-3xl font-semibold mb-6">{t('about.title')}</h2>
-        <p className="text-muted-foreground leading-relaxed">{t('about.text')}</p>
+        <p className="text-muted-foreground leading-relaxed whitespace-pre-wrap">{t('about.text')}</p>
       </section>
 
       {/* Featured */}
