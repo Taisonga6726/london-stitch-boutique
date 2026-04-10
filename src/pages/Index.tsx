@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from '@/contexts/LanguageContext';
 import { getProducts } from '@/lib/products';
 import ProductCard from '@/components/ProductCard';
+import StarBorder from '@/components/StarBorder';
 import { Hand, MapPin, Sparkles } from 'lucide-react';
 import heroBanner from '@/assets/hero-banner.png';
 import logo from '@/assets/logo-hero.png';
@@ -24,14 +25,11 @@ const Index = () => {
 
       {/* Brand Name */}
       <section className="text-center py-12 px-4">
-        
-        
-        <Link
-          to="/shop"
-          className="inline-block px-8 py-3 rounded-sm font-body text-sm tracking-widest uppercase hover:opacity-90 transition-opacity text-white bg-[#b892c9] border border-dashed"
-        >
-          {t('hero.cta')}
-        </Link>
+        <StarBorder as={Link} to="/shop" color="#b892c9" speed="5s">
+          <span className="inline-block px-8 py-3 font-body text-sm tracking-widest uppercase text-foreground">
+            {t('hero.cta')}
+          </span>
+        </StarBorder>
       </section>
 
       {/* About */}

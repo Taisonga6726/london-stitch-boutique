@@ -216,9 +216,11 @@ const Admin = () => {
             onChange={e => setPass(e.target.value)}
             className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent/50"
           />
-          <button type="submit" className="w-full bg-accent text-accent-foreground py-2.5 rounded-md text-sm tracking-widest uppercase hover:opacity-90 transition-opacity">
-            {t('admin.loginBtn')}
-          </button>
+          <StarBorder as="button" type="submit" color="#b892c9" speed="5s" fullWidth>
+            <span className="block w-full py-2.5 text-sm tracking-widest uppercase text-foreground">
+              {t('admin.loginBtn')}
+            </span>
+          </StarBorder>
         </form>
       </div>
     );
