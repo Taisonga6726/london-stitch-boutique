@@ -128,7 +128,7 @@
     0 0 60px hsl(var(--gold-glow) / 0.1);
 }
 
-/* Yarn texture decorative border */
+
 /* Logo glow 3D effect */
 .logo-glow {
   filter: drop-shadow(0 0 8px hsl(var(--gold-glow) / 0.5))
