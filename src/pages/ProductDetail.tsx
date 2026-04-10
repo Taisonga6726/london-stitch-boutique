@@ -6,7 +6,7 @@ import { getProducts, getProductImage } from '@/lib/products';
 import ProductCard from '@/components/ProductCard';
 import { ShoppingBag, Play } from 'lucide-react';
 import { toast } from 'sonner';
-import { formatPriceMulti } from '@/lib/utils';
+import { formatMainPrice, formatOtherPrices } from '@/lib/utils';
 
 const ProductDetail = () => {
   const { id } = useParams();
@@ -97,8 +97,8 @@ const ProductDetail = () => {
             {t('product.category')}: {t(`catalog.${product.category}` as any)}
           </p>
           <h1 className="font-display text-3xl font-semibold mb-2">{product.name[lang]}</h1>
-          <p className="text-2xl text-accent font-display mb-1">£{product.price}</p>
-          <p className="text-sm text-muted-foreground mb-6">{formatPriceMulti(product.price)}</p>
+          <p className="text-2xl text-accent font-display mb-1">{formatMainPrice(product)}</p>
+          <p className="text-sm text-muted-foreground mb-6">≈ {formatOtherPrices(product)}</p>
 
           <div className="yarn-border mb-6" />
 

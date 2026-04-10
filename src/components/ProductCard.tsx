@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Product, getProductImage } from '@/lib/products';
 import { useTranslation } from '@/contexts/LanguageContext';
-import { formatPriceShort } from '@/lib/utils';
+import { formatMainPrice, formatOtherPrices } from '@/lib/utils';
 import { Play } from 'lucide-react';
 
 interface Props {
@@ -37,8 +37,8 @@ const ProductCard = ({ product }: Props) => {
         )}
       </div>
       <h3 className="font-display text-base font-medium">{product.name[lang]}</h3>
-      <p className="text-sm text-accent font-medium mt-0.5">£{product.price}</p>
-      <p className="text-[11px] text-muted-foreground mt-0.5">{formatPriceShort(product.price)}</p>
+      <p className="text-sm text-accent font-medium mt-0.5">{formatMainPrice(product)}</p>
+      <p className="text-[11px] text-muted-foreground mt-0.5">≈ {formatOtherPrices(product)}</p>
     </Link>
   );
 };
