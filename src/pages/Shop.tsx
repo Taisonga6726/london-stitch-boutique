@@ -35,7 +35,7 @@ const Shop = () => {
             onClick={() => setCategory(cat.value)}
             className={`text-sm font-body tracking-widest uppercase px-4 py-2 rounded-sm transition-colors ${
               category === cat.value
-                ? 'bg-accent text-accent-foreground'
+                ? 'bg-lavender text-foreground'
                 : 'text-muted-foreground hover:text-foreground'
             }`}
           >

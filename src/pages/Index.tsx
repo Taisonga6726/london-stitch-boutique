@@ -30,7 +30,7 @@ const Index = () => {
         <div className="yarn-border max-w-xs mx-auto mb-8" />
         <Link
           to="/shop"
-          className="inline-block px-8 py-3 rounded-sm font-body text-sm tracking-widest uppercase hover:opacity-90 transition-opacity bg-rose text-card-foreground"
+          className="inline-block px-8 py-3 rounded-sm font-body text-sm tracking-widest uppercase hover:opacity-90 transition-opacity bg-lavender text-foreground"
         >
           {t('hero.cta')}
         </Link>

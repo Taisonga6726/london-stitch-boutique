@@ -92,7 +92,7 @@ const Cart = () => {
       {!showForm ? (
         <button
           onClick={() => setShowForm(true)}
-          className="w-full bg-accent text-accent-foreground py-3 rounded-sm text-sm tracking-widest uppercase hover:opacity-90 transition-opacity"
+           className="w-full bg-lavender text-foreground py-3 rounded-sm text-sm tracking-widest uppercase hover:opacity-90 transition-opacity"
         >
           {t('cart.checkout')}
         </button>
@@ -125,7 +125,7 @@ const Cart = () => {
           </div>
           <button
             type="submit"
-            className="w-full bg-accent text-accent-foreground py-3 rounded-sm text-sm tracking-widest uppercase hover:opacity-90 transition-opacity"
+            className="w-full bg-lavender text-foreground py-3 rounded-sm text-sm tracking-widest uppercase hover:opacity-90 transition-opacity"
           >
             {t('form.submit')}
           </button>
