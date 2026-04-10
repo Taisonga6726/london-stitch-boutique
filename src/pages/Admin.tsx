@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useTranslation } from '@/contexts/LanguageContext';
 import { getProducts, saveProducts, getOrders, updateOrderStatus, deleteOrder, getProductImage, Product, Order } from '@/lib/products';
-import { Trash2, Edit, Plus, LogOut, X, Film, Search, ChevronUp, ChevronDown, AlertTriangle } from 'lucide-react';
+import { Trash2, Edit, Plus, LogOut, X, Film, Search, ChevronUp, ChevronDown, AlertTriangle, Package, ShoppingCart, BarChart3, CircleDot } from 'lucide-react';
 import { toast } from 'sonner';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
@@ -44,7 +44,6 @@ function fileToDataUrl(file: File): Promise<string> {
   });
 }
 
-// ─── Status badge colors ───
 function statusColor(status: Order['status']) {
   switch (status) {
     case 'new': return 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300';
@@ -53,7 +52,6 @@ function statusColor(status: Order['status']) {
   }
 }
 
-// ─── Confirm Dialog ───
 function ConfirmDialog({ open, onConfirm, onCancel, message }: { open: boolean; onConfirm: () => void; onCancel: () => void; message: string }) {
   if (!open) return null;
   return (
@@ -76,12 +74,14 @@ function ConfirmDialog({ open, onConfirm, onCancel, message }: { open: boolean; 
   );
 }
 
-// ─── Main Admin ───
+type AdminTab = 'dashboard' | 'orders' | 'products';
+type CategoryFilter = 'all' | 'tote' | 'clutch' | 'crossbody' | 'mini' | 'accessories';
+
 const Admin = () => {
   const { lang, t } = useTranslation();
   const [authed, setAuthed] = useState(false);
   const [pass, setPass] = useState('');
-  const [tab, setTab] = useState<'orders' | 'products'>('orders');
+  const [tab, setTab] = useState<AdminTab>('dashboard');
   const [products, setProducts] = useState<Product[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
@@ -93,9 +93,9 @@ const Admin = () => {
 
   // Products state
   const [productSearch, setProductSearch] = useState('');
+  const [productCategoryFilter, setProductCategoryFilter] = useState<CategoryFilter>('all');
   const [confirmDeleteProduct, setConfirmDeleteProduct] = useState<string | null>(null);
 
-  // ─── Orders logic ───
   const filteredOrders = useMemo(() => {
     const sorted = [...orders].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
     if (orderFilter === 'all') return sorted;
@@ -110,12 +110,33 @@ const Admin = () => {
   }), [orders]);
 
   const filteredProducts = useMemo(() => {
-    if (!productSearch.trim()) return products;
-    const q = productSearch.toLowerCase();
-    return products.filter(p =>
-      p.name.en.toLowerCase().includes(q) || p.name.ru.toLowerCase().includes(q)
-    );
-  }, [products, productSearch]);
+    let result = products;
+    if (productCategoryFilter !== 'all') {
+      result = result.filter(p => p.category === productCategoryFilter);
+    }
+    if (productSearch.trim()) {
+      const q = productSearch.toLowerCase();
+      result = result.filter(p =>
+        p.name.en.toLowerCase().includes(q) || p.name.ru.toLowerCase().includes(q)
+      );
+    }
+    return result;
+  }, [products, productSearch, productCategoryFilter]);
+
+  // Dashboard stats
+  const dashboardStats = useMemo(() => {
+    const today = new Date().toDateString();
+    const todayOrders = orders.filter(o => new Date(o.date).toDateString() === today);
+    return {
+      totalOrders: orders.length,
+      totalProducts: products.length,
+      totalSales: orders.reduce((sum, o) => sum + o.total, 0),
+      todaySales: todayOrders.reduce((sum, o) => sum + o.total, 0),
+      todayOrderCount: todayOrders.length,
+      inStockCount: products.filter(p => p.inStock !== false).length,
+      outOfStockCount: products.filter(p => p.inStock === false).length,
+    };
+  }, [orders, products]);
 
   useEffect(() => {
     if (authed) {
@@ -195,6 +216,15 @@ const Admin = () => {
     setProducts(updated);
   };
 
+  const handleToggleInStock = (id: string) => {
+    const updated = products.map(p =>
+      p.id === id ? { ...p, inStock: p.inStock === false ? true : false } : p
+    );
+    saveProducts(updated);
+    setProducts(updated);
+    toast.success(lang === 'ru' ? 'Наличие обновлено' : 'Stock updated');
+  };
+
   const openAddProduct = () => {
     setEditingProduct({
       id: Date.now().toString(),
@@ -203,6 +233,7 @@ const Admin = () => {
       image: '',
       images: [],
       category: 'tote',
+      inStock: true,
       materials: { en: '', ru: '' },
       dimensions: { en: '', ru: '' },
       description: { en: '', ru: '' },
@@ -211,7 +242,7 @@ const Admin = () => {
   };
 
   const openEditProduct = (p: Product) => {
-    setEditingProduct({ ...p, images: p.images || [] });
+    setEditingProduct({ ...p, images: p.images || [], inStock: p.inStock !== false });
     setModalOpen(true);
   };
 
@@ -220,6 +251,21 @@ const Admin = () => {
     { value: 'new', labelKey: 'admin.status.new' },
     { value: 'progress', labelKey: 'admin.status.progress' },
     { value: 'done', labelKey: 'admin.status.done' },
+  ];
+
+  const categoryFilterButtons: { value: CategoryFilter; label: string }[] = [
+    { value: 'all', label: t('admin.filterAll') },
+    { value: 'tote', label: t('catalog.tote') },
+    { value: 'clutch', label: t('catalog.clutch') },
+    { value: 'crossbody', label: t('catalog.crossbody') },
+    { value: 'mini', label: t('catalog.mini') },
+    { value: 'accessories', label: t('catalog.accessories') },
+  ];
+
+  const tabs: { value: AdminTab; labelKey: string; icon: React.ReactNode }[] = [
+    { value: 'dashboard', labelKey: 'admin.dashboard', icon: <BarChart3 size={14} /> },
+    { value: 'orders', labelKey: 'admin.orders', icon: <ShoppingCart size={14} /> },
+    { value: 'products', labelKey: 'admin.products', icon: <Package size={14} /> },
   ];
 
   return (
@@ -233,32 +279,101 @@ const Admin = () => {
 
       {/* Tabs */}
       <div className="flex gap-6 mb-8 border-b border-border">
-        {(['orders', 'products'] as const).map(t2 => (
+        {tabs.map(tb => (
           <button
-            key={t2}
-            onClick={() => setTab(t2)}
-            className={`pb-3 text-sm tracking-widest uppercase transition-colors relative ${
-              tab === t2 ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
+            key={tb.value}
+            onClick={() => setTab(tb.value)}
+            className={`pb-3 text-sm tracking-widest uppercase transition-colors relative flex items-center gap-1.5 ${
+              tab === tb.value ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
             }`}
           >
-            {t(`admin.${t2}` as any)}
-            {t2 === 'orders' && orderCounts.new > 0 && (
-              <span className="ml-2 inline-flex items-center justify-center w-5 h-5 text-[10px] font-bold rounded-full bg-amber-500 text-white">
+            {tb.icon}
+            {t(tb.labelKey as any)}
+            {tb.value === 'orders' && orderCounts.new > 0 && (
+              <span className="ml-1 inline-flex items-center justify-center w-5 h-5 text-[10px] font-bold rounded-full bg-amber-500 text-white">
                 {orderCounts.new}
               </span>
             )}
-            {t2 === 'products' && (
-              <span className="ml-2 text-xs text-muted-foreground">({products.length})</span>
+            {tb.value === 'products' && (
+              <span className="ml-1 text-xs text-muted-foreground">({products.length})</span>
             )}
-            {tab === t2 && <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent" />}
+            {tab === tb.value && <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent" />}
           </button>
         ))}
       </div>
 
+      {/* ─── DASHBOARD TAB ─── */}
+      {tab === 'dashboard' && (
+        <div className="space-y-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="bg-card rounded-xl p-5 border border-border/50 space-y-1">
+              <p className="text-xs text-muted-foreground tracking-widest uppercase">{t('admin.totalOrders')}</p>
+              <p className="text-2xl font-semibold">{dashboardStats.totalOrders}</p>
+            </div>
+            <div className="bg-card rounded-xl p-5 border border-border/50 space-y-1">
+              <p className="text-xs text-muted-foreground tracking-widest uppercase">{t('admin.totalProducts')}</p>
+              <p className="text-2xl font-semibold">{dashboardStats.totalProducts}</p>
+            </div>
+            <div className="bg-card rounded-xl p-5 border border-border/50 space-y-1">
+              <p className="text-xs text-muted-foreground tracking-widest uppercase">{t('admin.totalSales')}</p>
+              <p className="text-2xl font-semibold text-accent">£{dashboardStats.totalSales}</p>
+            </div>
+            <div className="bg-card rounded-xl p-5 border border-border/50 space-y-1">
+              <p className="text-xs text-muted-foreground tracking-widest uppercase">{t('admin.todaySales')}</p>
+              <p className="text-2xl font-semibold">£{dashboardStats.todaySales}</p>
+              <p className="text-[10px] text-muted-foreground">{dashboardStats.todayOrderCount} {t('admin.orders').toLowerCase()}</p>
+            </div>
+          </div>
+
+          {/* Order status breakdown */}
+          <div className="bg-card rounded-xl p-5 border border-border/50">
+            <p className="text-xs text-muted-foreground tracking-widest uppercase mb-3">{t('admin.orders')}</p>
+            <div className="flex gap-4 flex-wrap">
+              {(['new', 'progress', 'done'] as const).map(s => (
+                <button
+                  key={s}
+                  onClick={() => { setTab('orders'); setOrderFilter(s); }}
+                  className="flex items-center gap-2"
+                >
+                  <span className={`text-xs font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full ${statusColor(s)}`}>
+                    {t(`admin.status.${s}` as any)}
+                  </span>
+                  <span className="text-lg font-semibold">{orderCounts[s]}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Stock overview */}
+          <div className="bg-card rounded-xl p-5 border border-border/50">
+            <p className="text-xs text-muted-foreground tracking-widest uppercase mb-3">{t('admin.products')}</p>
+            <div className="flex gap-6">
+              <div className="flex items-center gap-2">
+                <CircleDot size={14} className="text-emerald-500" />
+                <span className="text-sm">{t('admin.inStock')}: <strong>{dashboardStats.inStockCount}</strong></span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CircleDot size={14} className="text-muted-foreground" />
+                <span className="text-sm">{t('admin.outOfStock')}: <strong>{dashboardStats.outOfStockCount}</strong></span>
+              </div>
+            </div>
+          </div>
+
+          {/* Quick links */}
+          <div className="flex gap-3">
+            <button onClick={() => setTab('orders')} className="flex items-center gap-2 bg-muted px-4 py-2.5 rounded-md text-sm hover:bg-muted/80 transition-colors">
+              <ShoppingCart size={14} /> {t('admin.orders')}
+            </button>
+            <button onClick={() => setTab('products')} className="flex items-center gap-2 bg-muted px-4 py-2.5 rounded-md text-sm hover:bg-muted/80 transition-colors">
+              <Package size={14} /> {t('admin.products')}
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* ─── ORDERS TAB ─── */}
       {tab === 'orders' && (
         <div className="space-y-4">
-          {/* Filter buttons */}
           <div className="flex gap-2 flex-wrap mb-4">
             {orderFilterButtons.map(f => (
               <button
@@ -330,7 +445,7 @@ const Admin = () => {
       {/* ─── PRODUCTS TAB ─── */}
       {tab === 'products' && (
         <div>
-          <div className="flex items-center gap-3 mb-6 flex-wrap">
+          <div className="flex items-center gap-3 mb-4 flex-wrap">
             <button
               onClick={openAddProduct}
               className="flex items-center gap-1.5 bg-accent text-accent-foreground px-4 py-2 rounded-md text-sm tracking-widest uppercase hover:opacity-90 transition-opacity"
@@ -349,17 +464,42 @@ const Admin = () => {
             <span className="text-xs text-muted-foreground">{filteredProducts.length} {t('admin.productCount')}</span>
           </div>
 
+          {/* Category filter */}
+          <div className="flex gap-2 flex-wrap mb-4">
+            {categoryFilterButtons.map(f => (
+              <button
+                key={f.value}
+                onClick={() => setProductCategoryFilter(f.value)}
+                className={`text-xs tracking-widest uppercase px-3 py-1.5 rounded-full transition-colors ${
+                  productCategoryFilter === f.value
+                    ? 'bg-accent text-accent-foreground'
+                    : 'bg-muted text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+
           <div className="space-y-2">
             {filteredProducts.map((p, idx) => (
               <div key={p.id} className="flex items-center gap-4 bg-card p-3 rounded-xl border border-border/50 hover:border-accent/30 transition-colors">
-                <img src={getProductImage(p)} alt="" className="w-14 h-16 object-cover rounded-lg" />
+                <img src={getProductImage(p)} alt="" className="w-20 h-24 object-cover rounded-lg" />
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium truncate">{p.name[lang]}</p>
-                  <p className="text-xs text-muted-foreground">£{p.price} · {t(`catalog.${p.category}` as any)}</p>
+                  <p className="text-xs text-muted-foreground">£{p.price} · {t(`catalog.${p.category}` as any)}{p.subcategory ? ` · ${p.subcategory}` : ''}</p>
                   {p.images && p.images.length > 0 && (
                     <p className="text-[10px] text-muted-foreground">{p.images.length} {lang === 'ru' ? 'фото' : 'photos'}</p>
                   )}
                 </div>
+                {/* In stock toggle */}
+                <button
+                  onClick={() => handleToggleInStock(p.id)}
+                  title={p.inStock === false ? t('admin.outOfStock') : t('admin.inStock')}
+                  className="shrink-0"
+                >
+                  <CircleDot size={18} className={p.inStock === false ? 'text-muted-foreground' : 'text-emerald-500'} />
+                </button>
                 {p.video && <Film size={14} className="text-accent shrink-0" />}
                 <div className="flex flex-col gap-0.5">
                   <button
@@ -552,11 +692,10 @@ function VideoUploadZone({ value, onUpload, onClear, lang }: { value?: string; o
 
 // ─── Product Form ───
 function ProductForm({ product, onSave, onCancel, t, lang }: { product: Product; onSave: (p: Product) => void; onCancel: () => void; t: (k: any) => string; lang: string }) {
-  const [form, setForm] = useState<Product>({ ...product, images: product.images || [] });
+  const [form, setForm] = useState<Product>({ ...product, images: product.images || [], inStock: product.inStock !== false });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Sync main image from images array
     const finalProduct = {
       ...form,
       image: form.images && form.images.length > 0 ? form.images[0] : form.image,
@@ -591,6 +730,17 @@ function ProductForm({ product, onSave, onCancel, t, lang }: { product: Product;
         onChange={v => setForm({ ...form, subcategory: v || undefined })}
       />
 
+      {/* In Stock checkbox */}
+      <label className="flex items-center gap-2 cursor-pointer">
+        <input
+          type="checkbox"
+          checked={form.inStock !== false}
+          onChange={e => setForm({ ...form, inStock: e.target.checked })}
+          className="w-4 h-4 rounded border-border accent-accent"
+        />
+        <span className="text-sm">{t('admin.inStock')}</span>
+      </label>
+
       {/* Multi-image upload */}
       <MultiImageUpload
         images={form.images || []}
@@ -598,7 +748,6 @@ function ProductForm({ product, onSave, onCancel, t, lang }: { product: Product;
         lang={lang}
       />
 
-      {/* Fallback single image URL if no uploaded images */}
       {(!form.images || form.images.length === 0) && (
         <InputField
           label={lang === 'ru' ? 'Или URL изображения' : 'Or image URL'}
