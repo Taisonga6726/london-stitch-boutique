@@ -163,7 +163,11 @@ export default function ChatWidget() {
         const match = assistantSoFar.match(/\[TICKET:(.*?)\]/);
         const reason = match?.[1] || '';
         await supabase.from('chat_tickets').insert({ session_id: sessionId, reason });
-        await supabase.from('chat_sessions').update({ has_ticket: true }).eq('id', sessionId);
+        await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat-session-update`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` },
+          body: JSON.stringify({ session_id: sessionId, has_ticket: true }),
+        });
       }
 
       // Save assistant message
@@ -187,7 +191,11 @@ export default function ChatWidget() {
     if (!sessionId) return;
     const reason = lang === 'ru' ? 'Клиент запросил оператора' : 'Customer requested operator';
     await supabase.from('chat_tickets').insert({ session_id: sessionId, reason });
-    await supabase.from('chat_sessions').update({ has_ticket: true }).eq('id', sessionId);
+    await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat-session-update`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` },
+      body: JSON.stringify({ session_id: sessionId, has_ticket: true }),
+    });
 
     const msg = lang === 'ru'
       ? '✅ Ваш запрос передан оператору. Мы свяжемся с вами в ближайшее время!'
