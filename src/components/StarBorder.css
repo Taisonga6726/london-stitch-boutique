@@ -13,9 +13,9 @@
 .border-gradient-bottom {
   position: absolute;
   width: 300%;
-  height: 100%;
-  opacity: 0.7;
-  bottom: 0;
+  height: 200%;
+  opacity: 1;
+  bottom: -50%;
   right: -250%;
   border-radius: 50%;
   animation: star-movement-bottom linear infinite alternate;
@@ -24,10 +24,10 @@
 
 .border-gradient-top {
   position: absolute;
-  opacity: 0.7;
+  opacity: 1;
   width: 300%;
-  height: 100%;
-  top: 0;
+  height: 200%;
+  top: -50%;
   left: -250%;
   border-radius: 50%;
   animation: star-movement-top linear infinite alternate;
@@ -52,7 +52,7 @@
   }
   100% {
     transform: translate(-100%, 0%);
-    opacity: 0;
+    opacity: 0.4;
   }
 }
 
@@ -63,6 +63,6 @@
   }
   100% {
     transform: translate(100%, 0%);
-    opacity: 0;
+    opacity: 0.4;
   }
 }
