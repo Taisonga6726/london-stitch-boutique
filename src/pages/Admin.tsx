@@ -95,6 +95,28 @@ const Admin = () => {
   const [productSearch, setProductSearch] = useState('');
   const [confirmDeleteProduct, setConfirmDeleteProduct] = useState<string | null>(null);
 
+  // ─── Orders logic ───
+  const filteredOrders = useMemo(() => {
+    const sorted = [...orders].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    if (orderFilter === 'all') return sorted;
+    return sorted.filter(o => o.status === orderFilter);
+  }, [orders, orderFilter]);
+
+  const orderCounts = useMemo(() => ({
+    all: orders.length,
+    new: orders.filter(o => o.status === 'new').length,
+    progress: orders.filter(o => o.status === 'progress').length,
+    done: orders.filter(o => o.status === 'done').length,
+  }), [orders]);
+
+  const filteredProducts = useMemo(() => {
+    if (!productSearch.trim()) return products;
+    const q = productSearch.toLowerCase();
+    return products.filter(p =>
+      p.name.en.toLowerCase().includes(q) || p.name.ru.toLowerCase().includes(q)
+    );
+  }, [products, productSearch]);
+
   useEffect(() => {
     if (authed) {
       setProducts(getProducts());
@@ -126,42 +148,6 @@ const Admin = () => {
       </div>
     );
   }
-
-  // ─── Orders logic ───
-  const filteredOrders = useMemo(() => {
-    const sorted = [...orders].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-    if (orderFilter === 'all') return sorted;
-    return sorted.filter(o => o.status === orderFilter);
-  }, [orders, orderFilter]);
-
-  const orderCounts = useMemo(() => ({
-    all: orders.length,
-    new: orders.filter(o => o.status === 'new').length,
-    progress: orders.filter(o => o.status === 'progress').length,
-    done: orders.filter(o => o.status === 'done').length,
-  }), [orders]);
-
-  const handleStatusChange = (orderId: string, status: Order['status']) => {
-    updateOrderStatus(orderId, status);
-    setOrders(getOrders());
-    toast.success(lang === 'ru' ? 'Статус обновлён' : 'Status updated');
-  };
-
-  const handleDeleteOrder = (orderId: string) => {
-    deleteOrder(orderId);
-    setOrders(getOrders());
-    setConfirmDeleteOrder(null);
-    toast.success(lang === 'ru' ? 'Заказ удалён' : 'Order deleted');
-  };
-
-  // ─── Products logic ───
-  const filteredProducts = useMemo(() => {
-    if (!productSearch.trim()) return products;
-    const q = productSearch.toLowerCase();
-    return products.filter(p =>
-      p.name.en.toLowerCase().includes(q) || p.name.ru.toLowerCase().includes(q)
-    );
-  }, [products, productSearch]);
 
   const handleDeleteProduct = (id: string) => {
     const updated = products.filter(p => p.id !== id);
