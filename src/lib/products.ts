@@ -6,6 +6,11 @@ import bagRainbow from '@/assets/products/bag-rainbow.jpg';
 import bagYellow from '@/assets/products/bag-yellow.jpg';
 import bagRedJacket from '@/assets/products/bag-red-jacket.jpg';
 import bagPinkJacket from '@/assets/products/bag-pink-jacket.jpg';
+import bagBlueWhite from '@/assets/products/bag-blue-white.jpg';
+import bagBordeauxCream2 from '@/assets/products/bag-bordeaux-cream2.jpg';
+import bagPlumLattice from '@/assets/products/bag-plum-lattice.jpg';
+import bagPurpleBraid from '@/assets/products/bag-purple-braid.webp';
+import bagBlackBlush from '@/assets/products/bag-black-blush.png';
 
 export interface Product {
   id: string;
