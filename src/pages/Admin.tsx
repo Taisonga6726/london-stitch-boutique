@@ -149,6 +149,19 @@ const Admin = () => {
     );
   }
 
+  const handleStatusChange = (orderId: string, status: Order['status']) => {
+    updateOrderStatus(orderId, status);
+    setOrders(getOrders());
+    toast.success(lang === 'ru' ? 'Статус обновлён' : 'Status updated');
+  };
+
+  const handleDeleteOrder = (orderId: string) => {
+    deleteOrder(orderId);
+    setOrders(getOrders());
+    setConfirmDeleteOrder(null);
+    toast.success(lang === 'ru' ? 'Заказ удалён' : 'Order deleted');
+  };
+
   const handleDeleteProduct = (id: string) => {
     const updated = products.filter(p => p.id !== id);
     saveProducts(updated);
