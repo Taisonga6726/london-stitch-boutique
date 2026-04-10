@@ -2,9 +2,10 @@ import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useTranslation } from '@/contexts/LanguageContext';
 import { getProducts, saveProducts, getOrders, updateOrderStatus, deleteOrder, getProductImage, Product, Order, Currency, CURRENCY_SYMBOLS } from '@/lib/products';
 import { formatMainPrice } from '@/lib/utils';
-import { Trash2, Edit, Plus, LogOut, X, Film, Search, ChevronUp, ChevronDown, AlertTriangle, Package, ShoppingCart, BarChart3, CircleDot } from 'lucide-react';
+import { Trash2, Edit, Plus, LogOut, X, Film, Search, ChevronUp, ChevronDown, AlertTriangle, Package, ShoppingCart, BarChart3, CircleDot, MessageSquare, Ticket } from 'lucide-react';
 import { toast } from 'sonner';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { supabase } from '@/integrations/supabase/client';
 
 const ADMIN_PASS = 'larisa2024';
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
@@ -76,8 +77,31 @@ function ConfirmDialog({ open, onConfirm, onCancel, message }: { open: boolean; 
   );
 }
 
-type AdminTab = 'dashboard' | 'orders' | 'products';
+type AdminTab = 'dashboard' | 'orders' | 'products' | 'chats';
 type CategoryFilter = 'all' | 'tote' | 'clutch' | 'crossbody' | 'mini' | 'accessories';
+
+interface ChatSession {
+  id: string;
+  name: string;
+  phone: string;
+  status: string;
+  has_ticket: boolean;
+  created_at: string;
+}
+interface ChatMessage {
+  id: string;
+  session_id: string;
+  role: string;
+  content: string;
+  created_at: string;
+}
+interface ChatTicket {
+  id: string;
+  session_id: string;
+  reason: string;
+  status: string;
+  created_at: string;
+}
 
 const Admin = () => {
   const { lang, t } = useTranslation();
@@ -97,6 +121,13 @@ const Admin = () => {
   const [productSearch, setProductSearch] = useState('');
   const [productCategoryFilter, setProductCategoryFilter] = useState<CategoryFilter>('all');
   const [confirmDeleteProduct, setConfirmDeleteProduct] = useState<string | null>(null);
+
+  // Chat state
+  const [chatSessions, setChatSessions] = useState<ChatSession[]>([]);
+  const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
+  const [chatTickets, setChatTickets] = useState<ChatTicket[]>([]);
+  const [chatFilter, setChatFilter] = useState<'all' | 'active' | 'tickets'>('all');
+  const [selectedChatId, setSelectedChatId] = useState<string | null>(null);
 
   const filteredOrders = useMemo(() => {
     const sorted = [...orders].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
@@ -141,12 +172,32 @@ const Admin = () => {
     };
   }, [orders, products]);
 
+  const loadChats = useCallback(async () => {
+    const { data: sessions } = await supabase.from('chat_sessions').select('*').order('created_at', { ascending: false });
+    if (sessions) setChatSessions(sessions as ChatSession[]);
+    const { data: tickets } = await supabase.from('chat_tickets').select('*');
+    if (tickets) setChatTickets(tickets as ChatTicket[]);
+  }, []);
+
+  const loadChatMessages = useCallback(async (sessionId: string) => {
+    const { data } = await supabase.from('chat_messages').select('*').eq('session_id', sessionId).order('created_at', { ascending: true });
+    if (data) setChatMessages(data as ChatMessage[]);
+    setSelectedChatId(sessionId);
+  }, []);
+
   useEffect(() => {
     if (authed) {
       setProducts(getProducts());
       setOrders(getOrders());
+      loadChats();
     }
-  }, [authed]);
+  }, [authed, loadChats]);
+
+  const filteredChatSessions = useMemo(() => {
+    if (chatFilter === 'active') return chatSessions.filter(s => s.status === 'active');
+    if (chatFilter === 'tickets') return chatSessions.filter(s => s.has_ticket);
+    return chatSessions;
+  }, [chatSessions, chatFilter]);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -267,10 +318,24 @@ const Admin = () => {
     { value: 'accessories', label: t('catalog.accessories') },
   ];
 
+
+  const handleCloseChat = async (sessionId: string) => {
+    await supabase.from('chat_sessions').update({ status: 'closed' }).eq('id', sessionId);
+    loadChats();
+    toast.success(lang === 'ru' ? 'Сессия закрыта' : 'Session closed');
+  };
+
+  const handleResolveTicket = async (ticketId: string) => {
+    await supabase.from('chat_tickets').update({ status: 'resolved' }).eq('id', ticketId);
+    loadChats();
+    toast.success(lang === 'ru' ? 'Тикет решён' : 'Ticket resolved');
+  };
+
   const tabs: { value: AdminTab; labelKey: string; icon: React.ReactNode }[] = [
     { value: 'dashboard', labelKey: 'admin.dashboard', icon: <BarChart3 size={14} /> },
     { value: 'orders', labelKey: 'admin.orders', icon: <ShoppingCart size={14} /> },
     { value: 'products', labelKey: 'admin.products', icon: <Package size={14} /> },
+    { value: 'chats', labelKey: 'admin.chats', icon: <MessageSquare size={14} /> },
   ];
 
   return (
@@ -525,6 +590,117 @@ const Admin = () => {
                 </div>
                 <button onClick={() => openEditProduct(p)} className="p-1.5 text-muted-foreground hover:text-foreground"><Edit size={14} /></button>
                 <button onClick={() => setConfirmDeleteProduct(p.id)} className="p-1.5 text-muted-foreground hover:text-destructive"><Trash2 size={14} /></button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* ─── CHATS TAB ─── */}
+      {tab === 'chats' && (
+        <div className="space-y-4">
+          <div className="flex gap-2 flex-wrap mb-4">
+            {([
+              { value: 'all' as const, label: t('admin.chatAll' as any) },
+              { value: 'active' as const, label: t('admin.chatActive' as any) },
+              { value: 'tickets' as const, label: t('admin.chatWithTickets' as any) },
+            ]).map(f => (
+              <button
+                key={f.value}
+                onClick={() => setChatFilter(f.value)}
+                className={`text-xs tracking-widest uppercase px-3 py-1.5 rounded-full transition-colors ${
+                  chatFilter === f.value
+                    ? 'bg-accent text-accent-foreground'
+                    : 'bg-muted text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                {f.label} ({f.value === 'all' ? chatSessions.length : f.value === 'active' ? chatSessions.filter(s => s.status === 'active').length : chatSessions.filter(s => s.has_ticket).length})
+              </button>
+            ))}
+          </div>
+
+          {filteredChatSessions.length === 0 && (
+            <p className="text-muted-foreground text-sm py-8 text-center">{t('admin.chatNoSessions' as any)}</p>
+          )}
+
+          <div className="grid gap-3">
+            {filteredChatSessions.map(session => (
+              <div key={session.id} className="bg-card rounded-xl border border-border/50 overflow-hidden">
+                <div className="flex items-center justify-between p-4">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <p className="text-sm font-medium">{session.name}</p>
+                      <span className={`text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full ${
+                        session.status === 'active' ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300' : 'bg-muted text-muted-foreground'
+                      }`}>
+                        {session.status === 'active' ? t('admin.chatActive' as any) : t('admin.chatClosed' as any)}
+                      </span>
+                      {session.has_ticket && (
+                        <span className="text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300">
+                          <Ticket size={10} className="inline mr-0.5" />
+                          {t('admin.chatTicket' as any)}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-muted-foreground">{session.phone} · {new Date(session.created_at).toLocaleDateString()} {new Date(session.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
+                  </div>
+                  <div className="flex gap-2">
+                    <button
+                      onClick={() => selectedChatId === session.id ? setSelectedChatId(null) : loadChatMessages(session.id)}
+                      className="text-xs bg-muted px-3 py-1.5 rounded-md hover:bg-muted/80"
+                    >
+                      {selectedChatId === session.id ? (lang === 'ru' ? 'Скрыть' : 'Hide') : (lang === 'ru' ? 'Переписка' : 'Messages')}
+                    </button>
+                    {session.status === 'active' && (
+                      <button
+                        onClick={() => handleCloseChat(session.id)}
+                        className="text-xs text-muted-foreground hover:text-foreground px-2"
+                      >
+                        {t('admin.chatCloseSession' as any)}
+                      </button>
+                    )}
+                  </div>
+                </div>
+                {selectedChatId === session.id && (
+                  <div className="border-t border-border/50 p-4 max-h-80 overflow-y-auto space-y-2 bg-background/50">
+                    {chatMessages.length === 0 && (
+                      <p className="text-xs text-muted-foreground text-center py-4">{lang === 'ru' ? 'Нет сообщений' : 'No messages'}</p>
+                    )}
+                    {chatMessages.map(msg => (
+                      <div key={msg.id} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                        <div className={`max-w-[80%] px-3 py-1.5 rounded-lg text-xs leading-relaxed ${
+                          msg.role === 'user' ? 'bg-accent/20 text-foreground' : 'bg-muted text-foreground'
+                        }`}>
+                          <span className="text-[10px] text-muted-foreground block mb-0.5">{msg.role === 'user' ? session.name : 'AI'}</span>
+                          {msg.content}
+                        </div>
+                      </div>
+                    ))}
+                    {chatTickets.filter(tk => tk.session_id === session.id).map(ticket => (
+                      <div key={ticket.id} className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg p-3 text-xs space-y-1">
+                        <div className="flex items-center justify-between">
+                          <span className="font-semibold text-amber-800 dark:text-amber-300">
+                            <Ticket size={12} className="inline mr-1" />
+                            {t('admin.chatTicket' as any)}: {ticket.reason || '—'}
+                          </span>
+                          <span className={`text-[10px] px-2 py-0.5 rounded-full ${
+                            ticket.status === 'open' ? 'bg-amber-200 text-amber-900' : 'bg-emerald-200 text-emerald-900'
+                          }`}>
+                            {ticket.status}
+                          </span>
+                        </div>
+                        {ticket.status === 'open' && (
+                          <button
+                            onClick={() => handleResolveTicket(ticket.id)}
+                            className="text-[10px] text-accent hover:underline"
+                          >
+                            {t('admin.chatResolveTicket' as any)}
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </div>

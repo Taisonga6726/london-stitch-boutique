@@ -143,6 +143,17 @@ export const translations = {
     'subcategory.lining': 'Lining',
     'subcategory.charms': 'Charms',
     'subcategory.details': 'Details',
+
+    // Chat admin
+    'admin.chats': 'Chats',
+    'admin.chatNoSessions': 'No chat sessions yet',
+    'admin.chatTicket': 'Ticket',
+    'admin.chatActive': 'Active',
+    'admin.chatClosed': 'Closed',
+    'admin.chatAll': 'All',
+    'admin.chatWithTickets': 'With tickets',
+    'admin.chatResolveTicket': 'Resolve',
+    'admin.chatCloseSession': 'Close session',
   },
   ru: {
     // Nav
@@ -288,6 +299,17 @@ export const translations = {
     'subcategory.lining': 'Подкладка',
     'subcategory.charms': 'Подвески',
     'subcategory.details': 'Фурнитура',
+
+    // Chat admin
+    'admin.chats': 'Чаты',
+    'admin.chatNoSessions': 'Нет чат-сессий',
+    'admin.chatTicket': 'Тикет',
+    'admin.chatActive': 'Активный',
+    'admin.chatClosed': 'Закрыт',
+    'admin.chatAll': 'Все',
+    'admin.chatWithTickets': 'С тикетами',
+    'admin.chatResolveTicket': 'Решён',
+    'admin.chatCloseSession': 'Закрыть сессию',
   },
 } as const;
 
