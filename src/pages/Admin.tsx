@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useTranslation } from '@/contexts/LanguageContext';
 import { getProducts, saveProducts, getOrders, updateOrderStatus, deleteOrder, getProductImage, Product, Order, Currency, CURRENCY_SYMBOLS } from '@/lib/products';
-import { formatMainPrice, formatOtherPrices } from '@/lib/utils';
+import { formatMainPrice } from '@/lib/utils';
 import { Trash2, Edit, Plus, LogOut, X, Film, Search, ChevronUp, ChevronDown, AlertTriangle, Package, ShoppingCart, BarChart3, CircleDot } from 'lucide-react';
 import { toast } from 'sonner';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -493,7 +493,7 @@ const Admin = () => {
                 <img src={getProductImage(p)} alt="" className="w-20 h-24 object-cover rounded-lg" />
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium truncate">{p.name[lang]}</p>
-                  <p className="text-xs text-muted-foreground">£{p.price} · {t(`catalog.${p.category}` as any)}{p.subcategory ? ` · ${p.subcategory}` : ''}</p>
+                  <p className="text-xs text-muted-foreground">{formatMainPrice(p)} · {t(`catalog.${p.category}` as any)}{p.subcategory ? ` · ${p.subcategory}` : ''}</p>
                   {p.images && p.images.length > 0 && (
                     <p className="text-[10px] text-muted-foreground">{p.images.length} {lang === 'ru' ? 'фото' : 'photos'}</p>
                   )}
