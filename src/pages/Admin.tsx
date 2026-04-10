@@ -698,7 +698,7 @@ function VideoUploadZone({ value, onUpload, onClear, lang }: { value?: string; o
 
 // ─── Product Form ───
 function ProductForm({ product, onSave, onCancel, t, lang }: { product: Product; onSave: (p: Product) => void; onCancel: () => void; t: (k: any) => string; lang: string }) {
-  const [form, setForm] = useState<Product>({ ...product, images: product.images || [], inStock: product.inStock !== false });
+  const [form, setForm] = useState<Product>({ ...product, images: product.images || [], inStock: product.inStock !== false, currency: product.currency || 'GBP' });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -715,8 +715,17 @@ function ProductForm({ product, onSave, onCancel, t, lang }: { product: Product;
         <InputField label={`${t('field.name')} (EN)`} value={form.name.en} onChange={v => setForm({ ...form, name: { ...form.name, en: v } })} />
         <InputField label={`${t('field.name')} (RU)`} value={form.name.ru} onChange={v => setForm({ ...form, name: { ...form.name, ru: v } })} />
       </div>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-3 gap-3">
         <InputField label={t('field.price')} value={form.price.toString()} onChange={v => setForm({ ...form, price: Number(v) })} type="number" />
+        <div>
+          <label className="block text-xs tracking-widest uppercase text-muted-foreground mb-1">{lang === 'ru' ? 'Валюта' : 'Currency'}</label>
+          <select value={form.currency} onChange={e => setForm({ ...form, currency: e.target.value as Currency })} className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm">
+            <option value="GBP">£ GBP</option>
+            <option value="EUR">€ EUR</option>
+            <option value="USD">$ USD</option>
+            <option value="RUB">₽ RUB</option>
+          </select>
+        </div>
         <div>
           <label className="block text-xs tracking-widest uppercase text-muted-foreground mb-1">{t('field.category')}</label>
           <select value={form.category} onChange={e => setForm({ ...form, category: e.target.value as any, subcategory: undefined })} className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm">
@@ -726,6 +735,30 @@ function ProductForm({ product, onSave, onCancel, t, lang }: { product: Product;
             <option value="mini">Mini</option>
             <option value="accessories">{t('catalog.accessories')}</option>
           </select>
+        </div>
+      </div>
+
+      {/* Optional prices in other currencies */}
+      <div>
+        <label className="block text-xs tracking-widest uppercase text-muted-foreground mb-2">
+          {lang === 'ru' ? 'Цены в других валютах (необязательно)' : 'Prices in other currencies (optional)'}
+        </label>
+        <div className="grid grid-cols-4 gap-2">
+          {(['GBP', 'EUR', 'USD', 'RUB'] as Currency[]).filter(c => c !== form.currency).map(c => (
+            <div key={c}>
+              <label className="block text-[10px] text-muted-foreground mb-0.5">{CURRENCY_SYMBOLS[c]} {c}</label>
+              <input
+                type="number"
+                value={form.prices?.[c] ?? ''}
+                onChange={e => {
+                  const val = e.target.value ? Number(e.target.value) : undefined;
+                  setForm({ ...form, prices: { ...form.prices, [c]: val } });
+                }}
+                placeholder={lang === 'ru' ? 'Авто' : 'Auto'}
+                className="w-full bg-background border border-border rounded-md px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent/50"
+              />
+            </div>
+          ))}
         </div>
       </div>
 
