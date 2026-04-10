@@ -175,15 +175,16 @@ const Admin = () => {
     };
   }, [orders, products]);
 
-  const adminFetch = useCallback(async (action: string, extra: Record<string, string> = {}) => {
+  const adminFetch = useCallback(async (action: string, extra: Record<string, string> = {}, passwordOverride?: string) => {
+    const pw = passwordOverride || pass;
     const resp = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/admin-data`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` },
-      body: JSON.stringify({ password: ADMIN_PASS, action, ...extra }),
+      body: JSON.stringify({ password: pw, action, ...extra }),
     });
     if (!resp.ok) throw new Error('Admin fetch failed');
     return resp.json();
-  }, []);
+  }, [pass]);
 
   const loadChats = useCallback(async () => {
     try {
@@ -222,9 +223,18 @@ const Admin = () => {
     return chatSessions;
   }, [chatSessions, chatFilter]);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (pass === ADMIN_PASS) setAuthed(true);
+    setLoginLoading(true);
+    setLoginError('');
+    try {
+      await adminFetch('get_sessions', {}, pass);
+      setAuthed(true);
+    } catch {
+      setLoginError(lang === 'ru' ? 'Неверный пароль' : 'Invalid password');
+    } finally {
+      setLoginLoading(false);
+    }
   };
 
   if (!authed) {
