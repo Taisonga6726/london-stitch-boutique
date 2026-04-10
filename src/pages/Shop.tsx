@@ -2,17 +2,24 @@ import { useState, useMemo } from 'react';
 import { useTranslation } from '@/contexts/LanguageContext';
 import { getProducts } from '@/lib/products';
 import ProductCard from '@/components/ProductCard';
+import accChains from '@/assets/products/acc-chains.jpg';
+import accHandles from '@/assets/products/acc-handles.jpg';
+import accStraps from '@/assets/products/acc-straps.jpg';
+import accClosures from '@/assets/products/acc-closures.jpg';
+import accLining from '@/assets/products/acc-lining.jpg';
+import accCharms from '@/assets/products/acc-charms.jpg';
+import accDetails from '@/assets/products/acc-details.jpg';
 
 type Category = 'all' | 'tote' | 'clutch' | 'crossbody' | 'mini' | 'accessories';
 
 const ACCESSORY_SUBCATEGORIES = [
-  { key: 'chains', image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=400&h=400&fit=crop&q=80' },
-  { key: 'handles', image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=400&h=400&fit=crop&q=80' },
-  { key: 'straps', image: 'https://images.unsplash.com/photo-1594223274512-ad4803739b7c?w=400&h=400&fit=crop&q=80' },
-  { key: 'closures', image: 'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=400&h=400&fit=crop&q=80' },
-  { key: 'lining', image: 'https://images.unsplash.com/photo-1558171813-4c088753af8f?w=400&h=400&fit=crop&q=80' },
-  { key: 'charms', image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400&h=400&fit=crop&q=80' },
-  { key: 'details', image: 'https://images.unsplash.com/photo-1606522754091-a3bbf9ad4cb3?w=400&h=400&fit=crop&q=80' },
+  { key: 'chains', image: accChains },
+  { key: 'handles', image: accHandles },
+  { key: 'straps', image: accStraps },
+  { key: 'closures', image: accClosures },
+  { key: 'lining', image: accLining },
+  { key: 'charms', image: accCharms },
+  { key: 'details', image: accDetails },
 ] as const;
 
 const Shop = () => {

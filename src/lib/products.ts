@@ -11,6 +11,13 @@ import bagBordeauxCream2 from '@/assets/products/bag-bordeaux-cream2.jpg';
 import bagPlumLattice from '@/assets/products/bag-plum-lattice.jpg';
 import bagPurpleBraid from '@/assets/products/bag-purple-braid.webp';
 import bagBlackBlush from '@/assets/products/bag-black-blush.png';
+import accChains from '@/assets/products/acc-chains.jpg';
+import accHandles from '@/assets/products/acc-handles.jpg';
+import accStraps from '@/assets/products/acc-straps.jpg';
+import accClosures from '@/assets/products/acc-closures.jpg';
+import accLining from '@/assets/products/acc-lining.jpg';
+import accCharms from '@/assets/products/acc-charms.jpg';
+import accDetails from '@/assets/products/acc-details.jpg';
 
 export type Currency = 'GBP' | 'EUR' | 'USD' | 'RUB';
 
@@ -59,7 +66,7 @@ export interface Order {
 
 const PRODUCTS_KEY = 'lkb-products';
 const PRODUCTS_VERSION_KEY = 'lkb-products-version';
-const PRODUCTS_VERSION = 'v2';
+const PRODUCTS_VERSION = 'v3';
 const ORDERS_KEY = 'lkb-orders';
 
 export const defaultProducts: Product[] = [
@@ -205,6 +212,91 @@ export const defaultProducts: Product[] = [
     materials: { en: 'Cotton-polyester yarn, gold hardware, leather tassel, magnetic clasp', ru: 'Хлопково-полиэстерная пряжа, золотая фурнитура, кожаная кисточка, магнитная застёжка' },
     dimensions: { en: '30 × 22 × 8 cm', ru: '30 × 22 × 8 см' },
     description: { en: 'A sophisticated shoulder bag with a bold black and blush colour-block design. Dense ribbed stitching, gold cap accents on the handles, and a leather tassel give this bag a refined Parisian edge. Spacious enough for daily essentials.', ru: 'Элегантная сумка на плечо с эффектным чёрно-розовым колор-блоком. Плотная рубчатая вязка, золотые колпачки на ручках и кожаная кисточка придают парижский шик. Достаточно вместительна для ежедневных вещей.' },
+  },
+  // ─── Accessories ───
+  {
+    id: '14',
+    name: { en: 'Gold Chain Strap', ru: 'Золотая цепочка' },
+    price: 35,
+    currency: 'GBP',
+    image: accChains,
+    category: 'accessories',
+    subcategory: 'chains',
+    materials: { en: 'Gold-plated metal chain', ru: 'Позолоченная металлическая цепочка' },
+    dimensions: { en: '120 cm', ru: '120 см' },
+    description: { en: 'Elegant gold-plated chain strap, perfect as a replacement or accent for any knitted bag.', ru: 'Элегантная позолоченная цепочка, идеальна как замена или акцент для любой вязаной сумки.' },
+  },
+  {
+    id: '15',
+    name: { en: 'Knitted Handle', ru: 'Вязаная ручка' },
+    price: 25,
+    currency: 'GBP',
+    image: accHandles,
+    category: 'accessories',
+    subcategory: 'handles',
+    materials: { en: 'Premium cotton yarn, braided', ru: 'Премиальная хлопковая пряжа, плетение' },
+    dimensions: { en: '40 cm', ru: '40 см' },
+    description: { en: 'Hand-braided knitted handle in neutral tones. Soft yet sturdy.', ru: 'Вязаная ручка ручного плетения в нейтральных тонах. Мягкая и прочная.' },
+  },
+  {
+    id: '16',
+    name: { en: 'Leather Crossbody Strap', ru: 'Кожаный ремень' },
+    price: 40,
+    currency: 'GBP',
+    image: accStraps,
+    category: 'accessories',
+    subcategory: 'straps',
+    materials: { en: 'Genuine leather, gold buckle', ru: 'Натуральная кожа, золотая пряжка' },
+    dimensions: { en: '80–130 cm (adjustable)', ru: '80–130 см (регулируемый)' },
+    description: { en: 'Premium leather strap with adjustable length. Transforms any bag into a crossbody.', ru: 'Премиальный кожаный ремень с регулируемой длиной. Превращает любую сумку в кроссбоди.' },
+  },
+  {
+    id: '17',
+    name: { en: 'Gold Magnetic Clasp', ru: 'Золотой замок' },
+    price: 12,
+    currency: 'GBP',
+    image: accClosures,
+    category: 'accessories',
+    subcategory: 'closures',
+    materials: { en: 'Gold-plated metal, magnetic mechanism', ru: 'Позолоченный металл, магнитный механизм' },
+    dimensions: { en: '3 × 2 cm', ru: '3 × 2 см' },
+    description: { en: 'Elegant magnetic clasp for secure and stylish bag closure.', ru: 'Элегантный магнитный замок для надёжного и стильного закрытия сумки.' },
+  },
+  {
+    id: '18',
+    name: { en: 'Silk Lining', ru: 'Шёлковая подкладка' },
+    price: 20,
+    currency: 'GBP',
+    image: accLining,
+    category: 'accessories',
+    subcategory: 'lining',
+    materials: { en: '100% silk', ru: '100% шёлк' },
+    dimensions: { en: '50 × 40 cm', ru: '50 × 40 см' },
+    description: { en: 'Pre-cut silk lining in dusty rose, ready to sew into your bag.', ru: 'Готовая шёлковая подкладка пыльно-розового цвета для вшивания в сумку.' },
+  },
+  {
+    id: '19',
+    name: { en: 'Tassel Charm', ru: 'Подвеска-кисточка' },
+    price: 15,
+    currency: 'GBP',
+    image: accCharms,
+    category: 'accessories',
+    subcategory: 'charms',
+    materials: { en: 'Leather, gold-plated cap', ru: 'Кожа, позолоченный колпачок' },
+    dimensions: { en: '8 cm', ru: '8 см' },
+    description: { en: 'Decorative tassel charm with gold cap. Adds a luxurious finishing touch.', ru: 'Декоративная кисточка с золотым колпачком. Придаёт сумке роскошный штрих.' },
+  },
+  {
+    id: '20',
+    name: { en: 'Gold Hardware Set', ru: 'Набор фурнитуры' },
+    price: 18,
+    currency: 'GBP',
+    image: accDetails,
+    category: 'accessories',
+    subcategory: 'details',
+    materials: { en: 'Gold-plated metal', ru: 'Позолоченный металл' },
+    dimensions: { en: 'Various sizes', ru: 'Разные размеры' },
+    description: { en: 'Set of gold-plated rivets, rings, and studs for bag customisation.', ru: 'Набор позолоченных заклёпок, колец и кнопок для украшения сумки.' },
   },
 ];
 
