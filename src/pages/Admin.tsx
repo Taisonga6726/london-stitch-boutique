@@ -172,12 +172,26 @@ const Admin = () => {
     };
   }, [orders, products]);
 
+  const loadChats = useCallback(async () => {
+    const { data: sessions } = await supabase.from('chat_sessions').select('*').order('created_at', { ascending: false });
+    if (sessions) setChatSessions(sessions as ChatSession[]);
+    const { data: tickets } = await supabase.from('chat_tickets').select('*');
+    if (tickets) setChatTickets(tickets as ChatTicket[]);
+  }, []);
+
+  const loadChatMessages = useCallback(async (sessionId: string) => {
+    const { data } = await supabase.from('chat_messages').select('*').eq('session_id', sessionId).order('created_at', { ascending: true });
+    if (data) setChatMessages(data as ChatMessage[]);
+    setSelectedChatId(sessionId);
+  }, []);
+
   useEffect(() => {
     if (authed) {
       setProducts(getProducts());
       setOrders(getOrders());
+      loadChats();
     }
-  }, [authed]);
+  }, [authed, loadChats]);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -298,10 +312,29 @@ const Admin = () => {
     { value: 'accessories', label: t('catalog.accessories') },
   ];
 
+  const filteredChatSessions = useMemo(() => {
+    if (chatFilter === 'active') return chatSessions.filter(s => s.status === 'active');
+    if (chatFilter === 'tickets') return chatSessions.filter(s => s.has_ticket);
+    return chatSessions;
+  }, [chatSessions, chatFilter]);
+
+  const handleCloseChat = async (sessionId: string) => {
+    await supabase.from('chat_sessions').update({ status: 'closed' }).eq('id', sessionId);
+    loadChats();
+    toast.success(lang === 'ru' ? 'Сессия закрыта' : 'Session closed');
+  };
+
+  const handleResolveTicket = async (ticketId: string) => {
+    await supabase.from('chat_tickets').update({ status: 'resolved' }).eq('id', ticketId);
+    loadChats();
+    toast.success(lang === 'ru' ? 'Тикет решён' : 'Ticket resolved');
+  };
+
   const tabs: { value: AdminTab; labelKey: string; icon: React.ReactNode }[] = [
     { value: 'dashboard', labelKey: 'admin.dashboard', icon: <BarChart3 size={14} /> },
     { value: 'orders', labelKey: 'admin.orders', icon: <ShoppingCart size={14} /> },
     { value: 'products', labelKey: 'admin.products', icon: <Package size={14} /> },
+    { value: 'chats', labelKey: 'admin.chats', icon: <MessageSquare size={14} /> },
   ];
 
   return (
