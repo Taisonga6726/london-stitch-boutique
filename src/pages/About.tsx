@@ -6,7 +6,7 @@ const About = () => {
 
   return (
     <div className="container mx-auto px-4 py-12 max-w-2xl">
-      <img src={logo} alt="Lora's Craft" className="h-24 w-auto mx-auto mb-2" />
+      <img src={logo} alt="Lora's Craft" className="h-32 w-auto mx-auto mb-2" />
       <div className="yarn-border max-w-xs mx-auto mb-10" />
       
       <div className="space-y-6 text-muted-foreground leading-relaxed">
