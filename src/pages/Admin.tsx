@@ -729,10 +729,10 @@ function ProductForm({ product, onSave, onCancel, t, lang }: { product: Product;
         <div>
           <label className="block text-xs tracking-widest uppercase text-muted-foreground mb-1">{t('field.category')}</label>
           <select value={form.category} onChange={e => setForm({ ...form, category: e.target.value as any, subcategory: undefined })} className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm">
-            <option value="tote">Tote</option>
-            <option value="clutch">Clutch</option>
-            <option value="crossbody">Crossbody</option>
-            <option value="mini">Mini</option>
+            <option value="tote">{t('catalog.tote')}</option>
+            <option value="clutch">{t('catalog.clutch')}</option>
+            <option value="crossbody">{t('catalog.crossbody')}</option>
+            <option value="mini">{t('catalog.mini')}</option>
             <option value="accessories">{t('catalog.accessories')}</option>
           </select>
         </div>
@@ -763,11 +763,27 @@ function ProductForm({ product, onSave, onCancel, t, lang }: { product: Product;
       </div>
 
       {/* Subcategory */}
-      <InputField
-        label={t('admin.subcategory')}
-        value={form.subcategory || ''}
-        onChange={v => setForm({ ...form, subcategory: v || undefined })}
-      />
+      {form.category === 'accessories' ? (
+        <div>
+          <label className="block text-xs tracking-widest uppercase text-muted-foreground mb-1">{t('admin.subcategory')}</label>
+          <select
+            value={form.subcategory || ''}
+            onChange={e => setForm({ ...form, subcategory: e.target.value || undefined })}
+            className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm"
+          >
+            <option value="">—</option>
+            {(['chains', 'handles', 'straps', 'closures', 'lining', 'charms', 'details'] as const).map(sub => (
+              <option key={sub} value={sub}>{t(`subcategory.${sub}` as any)}</option>
+            ))}
+          </select>
+        </div>
+      ) : (
+        <InputField
+          label={t('admin.subcategory')}
+          value={form.subcategory || ''}
+          onChange={v => setForm({ ...form, subcategory: v || undefined })}
+        />
+      )}
 
       {/* In Stock checkbox */}
       <label className="flex items-center gap-2 cursor-pointer">

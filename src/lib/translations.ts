@@ -134,6 +134,15 @@ export const translations = {
     'field.dimensions': 'Dimensions',
     'field.description': 'Description',
     'admin.subcategory': 'Subcategory',
+
+    // Subcategories
+    'subcategory.chains': 'Chains',
+    'subcategory.handles': 'Handles',
+    'subcategory.straps': 'Straps',
+    'subcategory.closures': 'Closures',
+    'subcategory.lining': 'Lining',
+    'subcategory.charms': 'Charms',
+    'subcategory.details': 'Details',
   },
   ru: {
     // Nav
@@ -270,6 +279,15 @@ export const translations = {
     'field.dimensions': 'Размеры',
     'field.description': 'Описание',
     'admin.subcategory': 'Подкатегория',
+
+    // Subcategories
+    'subcategory.chains': 'Цепочки',
+    'subcategory.handles': 'Ручки',
+    'subcategory.straps': 'Ремни',
+    'subcategory.closures': 'Замки и застёжки',
+    'subcategory.lining': 'Подкладка',
+    'subcategory.charms': 'Подвески',
+    'subcategory.details': 'Фурнитура',
   },
 } as const;
 
