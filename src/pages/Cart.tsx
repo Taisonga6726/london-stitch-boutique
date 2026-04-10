@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from '@/contexts/LanguageContext';
 import { useCart } from '@/contexts/CartContext';
 import { saveOrder, Order } from '@/lib/products';
-import { formatPriceMulti } from '@/lib/utils';
+import { formatMainPrice } from '@/lib/utils';
+import { CURRENCY_SYMBOLS } from '@/lib/products';
 import { Minus, Plus, Trash2 } from 'lucide-react';
 
 const Cart = () => {
@@ -62,7 +63,7 @@ const Cart = () => {
             <img src={item.product.image} alt={item.product.name[lang]} className="w-16 h-20 object-cover rounded" />
             <div className="flex-1 min-w-0">
               <h3 className="font-display text-sm font-medium truncate">{item.product.name[lang]}</h3>
-              <p className="text-sm text-muted-foreground">£{item.product.price}</p>
+              <p className="text-sm text-muted-foreground">{formatMainPrice(item.product)}</p>
             </div>
             <div className="flex items-center gap-2">
               <button onClick={() => updateQuantity(item.product.id, item.quantity - 1)} className="p-1 text-muted-foreground hover:text-foreground">
@@ -73,7 +74,7 @@ const Cart = () => {
                 <Plus size={14} />
               </button>
             </div>
-            <p className="text-sm font-medium w-16 text-right">£{item.product.price * item.quantity}</p>
+            <p className="text-sm font-medium w-20 text-right">{CURRENCY_SYMBOLS[item.product.currency || 'GBP']}{item.product.price * item.quantity}</p>
             <button onClick={() => removeItem(item.product.id)} className="p-1 text-muted-foreground hover:text-destructive">
               <Trash2 size={14} />
             </button>
@@ -86,7 +87,6 @@ const Cart = () => {
           <span className="font-display text-lg">{t('cart.total')}</span>
           <span className="font-display text-xl font-semibold">£{total}</span>
         </div>
-        <p className="text-sm text-muted-foreground text-right mt-1">{formatPriceMulti(total)}</p>
       </div>
 
       {!showForm ? (
