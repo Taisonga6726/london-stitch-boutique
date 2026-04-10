@@ -25,7 +25,7 @@ const Index = () => {
       {/* Brand Name */}
       <section className="text-center py-12 px-4">
         <StarBorder as={Link} to="/shop" color="#b892c9" speed="5s">
-          <span className="inline-block px-8 py-3 font-body text-sm tracking-widest uppercase text-foreground bg-muted-foreground">
+          <span className="inline-block px-8 py-3 font-body text-sm tracking-widest uppercase text-foreground bg-[#d0a8d7]">
             {t('hero.cta')}
           </span>
         </StarBorder>
