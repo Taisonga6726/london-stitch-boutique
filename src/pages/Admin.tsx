@@ -8,7 +8,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 
 import StarBorder from '@/components/StarBorder';
 
-const ADMIN_PASS = 'larisa2024';
+
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 const MAX_VIDEO_SIZE = 20 * 1024 * 1024;
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
@@ -108,6 +108,8 @@ const Admin = () => {
   const { lang, t } = useTranslation();
   const [authed, setAuthed] = useState(false);
   const [pass, setPass] = useState('');
+  const [loginError, setLoginError] = useState('');
+  const [loginLoading, setLoginLoading] = useState(false);
   const [tab, setTab] = useState<AdminTab>('dashboard');
   const [products, setProducts] = useState<Product[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
@@ -173,15 +175,16 @@ const Admin = () => {
     };
   }, [orders, products]);
 
-  const adminFetch = useCallback(async (action: string, extra: Record<string, string> = {}) => {
+  const adminFetch = useCallback(async (action: string, extra: Record<string, string> = {}, passwordOverride?: string) => {
+    const pw = passwordOverride || pass;
     const resp = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/admin-data`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` },
-      body: JSON.stringify({ password: ADMIN_PASS, action, ...extra }),
+      body: JSON.stringify({ password: pw, action, ...extra }),
     });
     if (!resp.ok) throw new Error('Admin fetch failed');
     return resp.json();
-  }, []);
+  }, [pass]);
 
   const loadChats = useCallback(async () => {
     try {
@@ -220,9 +223,18 @@ const Admin = () => {
     return chatSessions;
   }, [chatSessions, chatFilter]);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (pass === ADMIN_PASS) setAuthed(true);
+    setLoginLoading(true);
+    setLoginError('');
+    try {
+      await adminFetch('get_sessions', {}, pass);
+      setAuthed(true);
+    } catch {
+      setLoginError(lang === 'ru' ? 'Неверный пароль' : 'Invalid password');
+    } finally {
+      setLoginLoading(false);
+    }
   };
 
   if (!authed) {
@@ -236,10 +248,12 @@ const Admin = () => {
             value={pass}
             onChange={e => setPass(e.target.value)}
             className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent/50"
+            disabled={loginLoading}
           />
-          <StarBorder as="button" type="submit" color="#d0a8d7" speed="5s" fullWidth>
+          {loginError && <p className="text-sm text-destructive">{loginError}</p>}
+          <StarBorder as="button" type="submit" color="#d0a8d7" speed="5s" fullWidth disabled={loginLoading}>
             <span className="block w-full py-2.5 text-sm tracking-widest uppercase text-foreground bg-[#d0a8d7] font-serif">
-              {t('admin.loginBtn')}
+              {loginLoading ? '...' : t('admin.loginBtn')}
             </span>
           </StarBorder>
         </form>

@@ -7,8 +7,6 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type",
 };
 
-const ADMIN_PASS = "larisa2024";
-
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -17,7 +15,8 @@ serve(async (req) => {
   try {
     const { password, action, session_id, ticket_id } = await req.json();
 
-    if (password !== ADMIN_PASS) {
+    const ADMIN_PASS = Deno.env.get("ADMIN_PASSWORD");
+    if (!ADMIN_PASS || password !== ADMIN_PASS) {
       return new Response(
         JSON.stringify({ error: "Unauthorized" }),
         { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
