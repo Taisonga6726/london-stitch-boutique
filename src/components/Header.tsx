@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Sun, Moon, ShoppingBag, Menu, X } from 'lucide-react';
+import logo from '@/assets/logo.png';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useTranslation } from '@/contexts/LanguageContext';
 import { useCart } from '@/contexts/CartContext';
@@ -22,8 +23,8 @@ const Header = () => {
     <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         {/* Logo */}
-        <Link to="/" className="flex flex-col items-center leading-none">
-          <span className="text-gold-3d font-display italic text-2xl md:text-3xl font-bold tracking-wide">Lora's Craft</span>
+        <Link to="/" className="flex items-center">
+          <img src={logo} alt="Lora's Craft" className="h-12 md:h-14 w-auto" />
         </Link>
 
         {/* Desktop nav */}
