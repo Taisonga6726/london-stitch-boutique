@@ -67,6 +67,7 @@ export const translations = {
     'catalog.mini': 'Mini',
     'catalog.accessories': 'Accessories',
     'catalog.allAccessories': 'All Accessories',
+    'catalog.allSubcategories': 'All',
     // Delivery
     'delivery.title': 'Delivery & Shipping',
     'delivery.london': 'St Albans Delivery',
@@ -193,6 +194,7 @@ export const translations = {
     'catalog.mini': 'Мини',
     'catalog.accessories': 'Аксессуары',
     'catalog.allAccessories': 'Все аксессуары',
+    'catalog.allSubcategories': 'Все',
     // Delivery
     'delivery.title': 'Доставка',
     'delivery.london': 'Доставка по Сент-Олбансу',

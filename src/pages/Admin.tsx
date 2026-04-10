@@ -574,7 +574,7 @@ function ProductForm({ product, onSave, onCancel, t, lang }: { product: Product;
         <InputField label={t('field.price')} value={form.price.toString()} onChange={v => setForm({ ...form, price: Number(v) })} type="number" />
         <div>
           <label className="block text-xs tracking-widest uppercase text-muted-foreground mb-1">{t('field.category')}</label>
-          <select value={form.category} onChange={e => setForm({ ...form, category: e.target.value as any, subcategory: e.target.value === 'accessories' ? form.subcategory : undefined })} className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm">
+          <select value={form.category} onChange={e => setForm({ ...form, category: e.target.value as any, subcategory: undefined })} className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm">
             <option value="tote">Tote</option>
             <option value="clutch">Clutch</option>
             <option value="crossbody">Crossbody</option>
@@ -584,14 +584,12 @@ function ProductForm({ product, onSave, onCancel, t, lang }: { product: Product;
         </div>
       </div>
 
-      {/* Subcategory for accessories */}
-      {form.category === 'accessories' && (
-        <InputField
-          label={t('admin.subcategory')}
-          value={form.subcategory || ''}
-          onChange={v => setForm({ ...form, subcategory: v || undefined })}
-        />
-      )}
+      {/* Subcategory */}
+      <InputField
+        label={t('admin.subcategory')}
+        value={form.subcategory || ''}
+        onChange={v => setForm({ ...form, subcategory: v || undefined })}
+      />
 
       {/* Multi-image upload */}
       <MultiImageUpload
