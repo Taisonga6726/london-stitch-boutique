@@ -2,9 +2,10 @@ import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useTranslation } from '@/contexts/LanguageContext';
 import { getProducts, saveProducts, getOrders, updateOrderStatus, deleteOrder, getProductImage, Product, Order, Currency, CURRENCY_SYMBOLS } from '@/lib/products';
 import { formatMainPrice } from '@/lib/utils';
-import { Trash2, Edit, Plus, LogOut, X, Film, Search, ChevronUp, ChevronDown, AlertTriangle, Package, ShoppingCart, BarChart3, CircleDot } from 'lucide-react';
+import { Trash2, Edit, Plus, LogOut, X, Film, Search, ChevronUp, ChevronDown, AlertTriangle, Package, ShoppingCart, BarChart3, CircleDot, MessageSquare, Ticket } from 'lucide-react';
 import { toast } from 'sonner';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { supabase } from '@/integrations/supabase/client';
 
 const ADMIN_PASS = 'larisa2024';
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
@@ -76,8 +77,31 @@ function ConfirmDialog({ open, onConfirm, onCancel, message }: { open: boolean; 
   );
 }
 
-type AdminTab = 'dashboard' | 'orders' | 'products';
+type AdminTab = 'dashboard' | 'orders' | 'products' | 'chats';
 type CategoryFilter = 'all' | 'tote' | 'clutch' | 'crossbody' | 'mini' | 'accessories';
+
+interface ChatSession {
+  id: string;
+  name: string;
+  phone: string;
+  status: string;
+  has_ticket: boolean;
+  created_at: string;
+}
+interface ChatMessage {
+  id: string;
+  session_id: string;
+  role: string;
+  content: string;
+  created_at: string;
+}
+interface ChatTicket {
+  id: string;
+  session_id: string;
+  reason: string;
+  status: string;
+  created_at: string;
+}
 
 const Admin = () => {
   const { lang, t } = useTranslation();
