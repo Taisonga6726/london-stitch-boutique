@@ -161,7 +161,6 @@
   );
   height: 2px;
 }
-  background: linear-gradient(
     90deg,
     hsl(var(--lavender) / 0.4),
     hsl(var(--gold) / 0.6),
