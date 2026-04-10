@@ -6,6 +6,11 @@ import bagRainbow from '@/assets/products/bag-rainbow.jpg';
 import bagYellow from '@/assets/products/bag-yellow.jpg';
 import bagRedJacket from '@/assets/products/bag-red-jacket.jpg';
 import bagPinkJacket from '@/assets/products/bag-pink-jacket.jpg';
+import bagBlueWhite from '@/assets/products/bag-blue-white.jpg';
+import bagBordeauxCream2 from '@/assets/products/bag-bordeaux-cream2.jpg';
+import bagPlumLattice from '@/assets/products/bag-plum-lattice.jpg';
+import bagPurpleBraid from '@/assets/products/bag-purple-braid.webp';
+import bagBlackBlush from '@/assets/products/bag-black-blush.png';
 
 export interface Product {
   id: string;
@@ -120,6 +125,56 @@ export const defaultProducts: Product[] = [
     materials: { en: 'Cotton-acrylic blend, gold zippers, leather buckle belt, stud buttons', ru: 'Хлопково-акриловая пряжа, золотые молнии, кожаный ремень с пряжкой, кнопки' },
     dimensions: { en: '28 × 24 × 12 cm', ru: '28 × 24 × 12 см' },
     description: { en: 'The ultimate statement piece — a crocheted backpack in soft pink shaped like a biker jacket with gold zippers, stud buttons, and a leather buckle belt at the hem. Inspired by high fashion, crafted by hand with incredible attention to detail.', ru: 'Ультимативный арт-объект — вязаный рюкзак нежно-розового цвета в форме байкерской куртки с золотыми молниями, кнопками и кожаным ремнём с пряжкой. Вдохновлён высокой модой, связан вручную с невероятным вниманием к деталям.' },
+  },
+  {
+    id: '9',
+    name: { en: 'Azure & Snow Clutch', ru: 'Клатч «Лазурь и снег»' },
+    price: 125,
+    image: bagBlueWhite,
+    category: 'clutch',
+    materials: { en: 'T-shirt yarn, gold chain strap, "Hand Made" label', ru: 'Трикотажная пряжа, золотая цепочка, лейбл «Hand Made»' },
+    dimensions: { en: '24 × 14 × 6 cm', ru: '24 × 14 × 6 см' },
+    description: { en: 'A fresh two-tone clutch in deep teal blue and crisp white. The puff stitch flap contrasts beautifully with the smooth body. Gold chain strap and a branded label complete this cheerful summer accessory.', ru: 'Свежий двухцветный клатч в глубоком бирюзово-синем и белоснежном цветах. Объёмный узор на клапане красиво контрастирует с гладким корпусом. Золотая цепочка и фирменный лейбл завершают этот жизнерадостный летний аксессуар.' },
+  },
+  {
+    id: '10',
+    name: { en: 'Bordeaux Glam Crossbody', ru: 'Кроссбоди «Бордо глэм»' },
+    price: 185,
+    image: bagBordeauxCream2,
+    category: 'crossbody',
+    materials: { en: 'Mercerised cotton, gold corner plates and clasp, studded knit strap', ru: 'Мерсеризованный хлопок, золотые угловые пластины и застёжка, вязаный ремень с заклёпками' },
+    dimensions: { en: '20 × 16 × 8 cm', ru: '20 × 16 × 8 см' },
+    description: { en: 'A luxurious take on the classic colour-block — deep bordeaux framing a cream centre panel with black trim. Gold corner plates, a bar clasp, and a wide knit strap with star studs give it an unmistakable designer feel.', ru: 'Роскошная интерпретация классического колор-блока — глубокое бордо обрамляет кремовую центральную панель с чёрной окантовкой. Золотые угловые пластины, застёжка-планка и широкий ремень с заклёпками-звёздами создают безошибочно дизайнерский образ.' },
+  },
+  {
+    id: '11',
+    name: { en: 'Plum Lattice Satchel', ru: 'Сэтчел «Сливовая решётка»' },
+    price: 210,
+    image: bagPlumLattice,
+    category: 'crossbody',
+    materials: { en: 'T-shirt yarn, gold hardware, woven chain shoulder strap', ru: 'Трикотажная пряжа, золотая фурнитура, плетёный ремень с цепочкой' },
+    dimensions: { en: '26 × 20 × 12 cm', ru: '26 × 20 × 12 см' },
+    description: { en: 'An architectural masterpiece in deep plum with an intricate lattice overlay that creates a mesmerising diamond pattern. Structured top-handle silhouette with a braided chain strap and a gold heart charm. True haute couture craftsmanship.', ru: 'Архитектурный шедевр глубокого сливового цвета с замысловатым решётчатым узором, создающим завораживающий ромбовидный рисунок. Структурированный силуэт с верхней ручкой, плетёный ремень с цепочкой и золотой подвеской-сердечком. Настоящее мастерство высокой моды.' },
+  },
+  {
+    id: '12',
+    name: { en: 'Violet Sunset Mini', ru: 'Мини «Фиолетовый закат»' },
+    price: 155,
+    image: bagPurpleBraid,
+    category: 'mini',
+    materials: { en: 'Multi-colour T-shirt yarn, gold turn-lock clasp, chain strap, tassel', ru: 'Многоцветная трикотажная пряжа, золотой поворотный замок, цепочка, кисточка' },
+    dimensions: { en: '18 × 14 × 8 cm', ru: '18 × 14 × 8 см' },
+    description: { en: 'A vivid mini satchel woven from purple, pink, and peach braids — like a sunset captured in yarn. Gold turn-lock, chunky chain, and a playful multicolour tassel. The perfect evening companion that sparks joy.', ru: 'Яркая мини-сумка, сплетённая из фиолетовых, розовых и персиковых кос — словно закат, пойманный в пряжу. Золотой поворотный замок, массивная цепочка и игривая многоцветная кисточка. Идеальный вечерний спутник, дарящий радость.' },
+  },
+  {
+    id: '13',
+    name: { en: 'Noir & Blush Shoulder Bag', ru: 'Сумка «Нуар и румянец»' },
+    price: 170,
+    image: bagBlackBlush,
+    category: 'tote',
+    materials: { en: 'Cotton-polyester yarn, gold hardware, leather tassel, magnetic clasp', ru: 'Хлопково-полиэстерная пряжа, золотая фурнитура, кожаная кисточка, магнитная застёжка' },
+    dimensions: { en: '30 × 22 × 8 cm', ru: '30 × 22 × 8 см' },
+    description: { en: 'A sophisticated shoulder bag with a bold black and blush colour-block design. Dense ribbed stitching, gold cap accents on the handles, and a leather tassel give this bag a refined Parisian edge. Spacious enough for daily essentials.', ru: 'Элегантная сумка на плечо с эффектным чёрно-розовым колор-блоком. Плотная рубчатая вязка, золотые колпачки на ручках и кожаная кисточка придают парижский шик. Достаточно вместительна для ежедневных вещей.' },
   },
 ];
 
